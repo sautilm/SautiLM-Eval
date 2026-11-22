@@ -1,0 +1,158 @@
+{
+  "benchmark": "nuru_agri_ood_field_benchmark_v1",
+  "timestamp_utc": "2026-11-22T12:25:08Z",
+  "model_evaluated": "SautiLM-Nuru-Agri v2 (sautilm-nuru-agri.tflite, 1.074 MB INT8)",
+  "strict_blind_ood_suite_200plus": {
+    "total_images": 227,
+    "abstention_threshold": 0.55,
+    "raw_top1_accuracy": 0.6167,
+    "selective_accuracy": 0.8028,
+    "coverage_rate": 0.6256,
+    "abstention_rate": 0.3744,
+    "avg_latency_ms": 27.78,
+    "p95_latency_ms": 41.29,
+    "per_class": {
+      "banana_sigatoka": {
+        "total": 20,
+        "top1_accuracy": 0.2,
+        "selective_accuracy": 0.2,
+        "accepted": 10,
+        "abstained": 10,
+        "top_predictions": {
+          "maize_faw": 6,
+          "cassava_cbsd": 4,
+          "banana_sigatoka": 4,
+          "maize_rust": 3
+        }
+      },
+      "healthy_leaf": {
+        "total": 90,
+        "top1_accuracy": 0.7889,
+        "selective_accuracy": 0.8824,
+        "accepted": 68,
+        "abstained": 22,
+        "top_predictions": {
+          "healthy_leaf": 71,
+          "bean_angular_leaf_spot": 6,
+          "cassava_cbsd": 6,
+          "tomato_blight": 3
+        }
+      },
+      "maize_rust": {
+        "total": 10,
+        "top1_accuracy": 0.9,
+        "selective_accuracy": 0.9,
+        "accepted": 10,
+        "abstained": 0,
+        "top_predictions": {
+          "maize_rust": 9,
+          "banana_sigatoka": 1
+        }
+      },
+      "non_plant": {
+        "total": 88,
+        "top1_accuracy": 0.5909,
+        "selective_accuracy": 0.82,
+        "accepted": 50,
+        "abstained": 38,
+        "top_predictions": {
+          "non_plant": 52,
+          "healthy_leaf": 8,
+          "cassava_cmd": 7,
+          "banana_sigatoka": 7
+        }
+      },
+      "tomato_blight": {
+        "total": 19,
+        "top1_accuracy": 0.2105,
+        "selective_accuracy": 0.5,
+        "accepted": 4,
+        "abstained": 15,
+        "top_predictions": {
+          "cassava_cmd": 9,
+          "tomato_blight": 4,
+          "cassava_cbsd": 3,
+          "healthy_leaf": 1
+        }
+      }
+    }
+  },
+  "full_wild_ood_suite_v2": {
+    "total_images": 467,
+    "abstention_threshold": 0.55,
+    "raw_top1_accuracy": 0.5268,
+    "selective_accuracy": 0.6923,
+    "coverage_rate": 0.6124,
+    "abstention_rate": 0.3876,
+    "avg_latency_ms": 27.3,
+    "p95_latency_ms": 43.3,
+    "per_class": {
+      "banana_sigatoka": {
+        "total": 20,
+        "top1_accuracy": 0.2,
+        "selective_accuracy": 0.2,
+        "accepted": 10,
+        "abstained": 10,
+        "top_predictions": {
+          "maize_faw": 6,
+          "cassava_cbsd": 4,
+          "banana_sigatoka": 4,
+          "maize_rust": 3
+        }
+      },
+      "healthy_leaf": {
+        "total": 170,
+        "top1_accuracy": 0.6647,
+        "selective_accuracy": 0.7881,
+        "accepted": 118,
+        "abstained": 52,
+        "top_predictions": {
+          "healthy_leaf": 113,
+          "bean_angular_leaf_spot": 26,
+          "cassava_cbsd": 14,
+          "tomato_blight": 6
+        }
+      },
+      "maize_rust": {
+        "total": 90,
+        "top1_accuracy": 0.7,
+        "selective_accuracy": 0.7467,
+        "accepted": 75,
+        "abstained": 15,
+        "top_predictions": {
+          "maize_rust": 63,
+          "banana_sigatoka": 13,
+          "maize_faw": 12,
+          "cassava_cmd": 1
+        }
+      },
+      "non_plant": {
+        "total": 88,
+        "top1_accuracy": 0.5909,
+        "selective_accuracy": 0.82,
+        "accepted": 50,
+        "abstained": 38,
+        "top_predictions": {
+          "non_plant": 52,
+          "healthy_leaf": 8,
+          "cassava_cmd": 7,
+          "banana_sigatoka": 7
+        }
+      },
+      "tomato_blight": {
+        "total": 99,
+        "top1_accuracy": 0.1414,
+        "selective_accuracy": 0.1818,
+        "accepted": 33,
+        "abstained": 66,
+        "top_predictions": {
+          "cassava_cmd": 48,
+          "cassava_cbsd": 17,
+          "tomato_blight": 14,
+          "bean_angular_leaf_spot": 11
+        }
+      }
+    }
+  },
+  "scientific_diagnosis": "Strict OOD field testing on 200+ wild PlantDoc + Wikimedia photographs proved high selective accuracy on field-trained classes (maize_rust 90.0%, non_plant ~80%+ selective) while exposing catastrophic studio-to-field domain shift on tomato_blight (21.1% raw on PlantDoc test/, 12.5% on full wild tomato) because tomato_blight in v2 came exclusively from PlantVillage uniform gray backgrounds. Field-hardened v3 (PlantDoc train-only + zoom/brightness augmentation + label smoothing 0.08) is queued for the next Kaggle GPU slot to close this exact domain gap."
+}

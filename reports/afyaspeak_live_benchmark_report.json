@@ -1,0 +1,266 @@
+{
+  "benchmark": "afyaspeak_live_v2_vulkan_whisper_3dspeaker",
+  "timestamp_utc": "2026-11-22T12:23:35Z",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "gpu_vulkan": "Intel(R) Iris(R) Xe Graphics (Vulkan 1.4.323, 8032 MiB)",
+    "llama_server_bin": "llama-server.exe",
+    "n_gpu_layers": 99,
+    "kuu_med_gguf": "sautilm-kuu-med-q4_k_m.gguf",
+    "speaker_onnx": "3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx",
+    "asr_model": "faster-whisper small (CTranslate2 INT8 CPU + FR/SW clinical initial_prompt)"
+  },
+  "audio_diarization_and_asr": {
+    "french_dialogue": {
+      "turns": 6,
+      "diarization_accuracy": 1.0,
+      "clinician_cosine_min": 0.871,
+      "patient_cosine_max": 0.3249,
+      "avg_wer_raw": 0.08,
+      "avg_asr_ms": 23339.1,
+      "avg_diar_ms": 845.4,
+      "details": [
+        {
+          "turn": "turn_0_doctor",
+          "expected_speaker": "Médecin",
+          "ref": "Bonjour Madame, depuis combien de jours votre enfant fait-il de la fièvre et de la toux ?",
+          "hyp": "Bonjour madame, depuis combien de jours votre enfant fait-il de la fièvre et de la tout ?",
+          "detected_lang": "fr",
+          "lang_prob": 0.998,
+          "wer": 0.0588,
+          "asr_ms": 32461.6,
+          "diar_ms": 527.7,
+          "audio_sec": 4.92,
+          "cosine_to_clinician": 0.871,
+          "predicted_speaker": "Médecin",
+          "speaker_correct": true
+        },
+        {
+          "turn": "turn_1_patient",
+          "expected_speaker": "Patient/Accompagnant",
+          "ref": "Bonjour docteur, mon fils a de la fièvre depuis trois jours, il tousse beaucoup et il respire très vite.",
+          "hyp": "Bonjour docteur, mon fils a de la fièvre depuis trois jours, il tousse beaucoup et il respire très vite.",
+          "detected_lang": "fr",
+          "lang_prob": 0.995,
+          "wer": 0.0,
+          "asr_ms": 22479.2,
+          "diar_ms": 1164.6,
+          "audio_sec": 6.7,
+          "cosine_to_clinician": 0.3249,
+          "predicted_speaker": "Patient/Accompagnant",
+          "speaker_correct": true
+        },
+        {
+          "turn": "turn_2_doctor",
+          "expected_speaker": "Médecin",
+          "ref": "D'accord, je prends son poids sur la balance : il pèse quatorze kilogrammes, sa température est de trente-neuf degrés et sa fréquence respiratoire est de quarante-huit par minute.",
+          "hyp": "D'accord, je prends son poids sur la balance, il pèse 14 kg, sa température est de 39 degrés et sa fréquence respiratoire est de 48 par minute.",
+          "detected_lang": "fr",
+          "lang_prob": 0.999,
+          "wer": 0.2069,
+          "asr_ms": 22093.4,
+          "diar_ms": 910.2,
+          "audio_sec": 9.57,
+          "cosine_to_clinician": 0.8722,
+          "predicted_speaker": "Médecin",
+          "speaker_correct": true
+        },
+        {
+          "turn": "turn_3_patient",
+          "expected_speaker": "Patient/Accompagnant",
+          "ref": "Il refuse aussi de manger depuis hier soir, docteur, mais il n'a pas eu de convulsions.",
+          "hyp": "Il refuse aussi de manger depuis hier soir, docteur, mais il n'a pas eu de convulsions.",
+          "detected_lang": "fr",
+          "lang_prob": 0.998,
+          "wer": 0.0,
+          "asr_ms": 25084.9,
+          "diar_ms": 554.3,
+          "audio_sec": 5.97,
+          "cosine_to_clinician": 0.2806,
+          "predicted_speaker": "Patient/Accompagnant",
+          "speaker_correct": true
+        },
+        {
+          "turn": "turn_4_doctor",
+          "expected_speaker": "Médecin",
+          "ref": "Sa saturation en oxygène est de quatre-vingt-seize pour cent sans tirage sous-costal. Le tableau évoque une pneumonie pédiatrique nécessitant amoxicilline et paracétamol selon son poids.",
+          "hyp": "Sa saturation en oxygène est de 96% sans tirage sous-costal. Le tableau évoque une pneumonie pédiatrique nécessitante amoxicilline et paracétamol selon son poids.",
+          "detected_lang": "fr",
+          "lang_prob": 0.999,
+          "wer": 0.2143,
+          "asr_ms": 22370.6,
+          "diar_ms": 1352.7,
+          "audio_sec": 10.68,
+          "cosine_to_clinician": 0.8733,
+          "predicted_speaker": "Médecin",
+          "speaker_correct": true
+        },
+        {
+          "turn": "turn_5_patient",
+          "expected_speaker": "Patient/Accompagnant",
+          "ref": "Merci docteur, je vais bien respecter la posologie et revenir immédiatement s'il respire mal.",
+          "hyp": "Merci docteur, je vais bien respecter la posologie et revenir immédiatement s'il respire mal.",
+          "detected_lang": "fr",
+          "lang_prob": 0.997,
+          "wer": 0.0,
+          "asr_ms": 15545.1,
+          "diar_ms": 562.9,
+          "audio_sec": 6.26,
+          "cosine_to_clinician": 0.2866,
+          "predicted_speaker": "Patient/Accompagnant",
+          "speaker_correct": true
+        }
+      ]
+    },
+    "kiswahili_dialogue": {
+      "turns": 4,
+      "diarization_accuracy": 1.0,
+      "clinician_cosine_min": 0.8247,
+      "patient_cosine_max": 0.3197,
+      "avg_wer_raw": 0.442,
+      "avg_asr_ms": 18054.4,
+      "avg_diar_ms": 630.3,
+      "details": [
+        {
+          "turn": "sw_turn_0_doctor",
+          "expected_speaker": "Médecin",
+          "ref": "Mtoto wako ana homa na kikohozi kwa siku ngapi sasa ?",
+          "hyp": "Mtoto wako ana homa na kikohozi kwasikungapi sasai.",
+          "detected_lang": "sw",
+          "lang_prob": 0.948,
+          "wer": 0.4,
+          "asr_ms": 17203.6,
+          "diar_ms": 434.8,
+          "audio_sec": 4.22,
+          "cosine_to_clinician": 0.8247,
+          "predicted_speaker": "Médecin",
+          "speaker_correct": true
+        },
+        {
+          "turn": "sw_turn_1_patient",
+          "expected_speaker": "Patient/Accompagnant",
+          "ref": "Daktari, mtoto ana homa kali kwa siku tatu, anakohoa sana na anapumua haraka.",
+          "hyp": "Daktari, mtoto ana homa kali kwasikutatu, ana kohoasanana ana pumuaharaka.",
+          "detected_lang": "sw",
+          "lang_prob": 0.99,
+          "wer": 0.6154,
+          "asr_ms": 22875.9,
+          "diar_ms": 794.7,
+          "audio_sec": 6.46,
+          "cosine_to_clinician": 0.3017,
+          "predicted_speaker": "Patient/Accompagnant",
+          "speaker_correct": true
+        },
+        {
+          "turn": "sw_turn_2_doctor",
+          "expected_speaker": "Médecin",
+          "ref": "Uzito wa mtoto ni kilo kumi na nne. Tutapima malaria na kumpa dawa ya amoksilini.",
+          "hyp": "Uzito amtoto nikilo kuminane. Tutapima malaria na kumpa dawa ya amoksilini.",
+          "detected_lang": "sw",
+          "lang_prob": 0.884,
+          "wer": 0.4667,
+          "asr_ms": 17584.1,
+          "diar_ms": 669.6,
+          "audio_sec": 6.67,
+          "cosine_to_clinician": 0.8535,
+          "predicted_speaker": "Médecin",
+          "speaker_correct": true
+        },
+        {
+          "turn": "sw_turn_3_patient",
+          "expected_speaker": "Patient/Accompagnant",
+          "ref": "Asante daktari, hajapata degedege lakini anakataa chakula.",
+          "hyp": "Asante doktari, hajapata degedege lakini anakata chakula.",
+          "detected_lang": "sw",
+          "lang_prob": 0.894,
+          "wer": 0.2857,
+          "asr_ms": 14554.1,
+          "diar_ms": 622.1,
+          "audio_sec": 4.87,
+          "cosine_to_clinician": 0.3197,
+          "predicted_speaker": "Patient/Accompagnant",
+          "speaker_correct": true
+        }
+      ]
+    }
+  },
+  "clinical_soap_vulkan_e2e": {
+    "server_boot_sec": 16.47,
+    "cpu_baseline_sec_range": [
+      57.3,
+      80.7
+    ],
+    "french_consultation": {
+      "latency_sec": 45.98,
+      "timings": {
+        "prompt_n": 856,
+        "prompt_ms": 9580.296,
+        "prompt_per_second": 89.35005766001385,
+        "predicted_n": 180,
+        "predicted_ms": 36137.029,
+        "predicted_per_second": 4.9533679152207,
+        "n_gpu_layers": 99,
+        "server_bin": "llama-server.exe"
+      },
+      "dosing_verified": [
+        {
+          "drug": "Amoxicilline orale haute dose (80 mg/kg/j)",
+          "daily_mg": 1120.0,
+          "per_dose_mg": 560.0
+        },
+        {
+          "drug": "Paracétamol",
+          "per_dose_mg": 210.0,
+          "max_daily_mg": 840.0
+        }
+      ],
+      "red_flags": [],
+      "rag_citations": [
+        "MSF_Technicien_Sanitaire_FR.pdf, p.39",
+        "MSF_Technicien_Sanitaire_FR.pdf, p.349",
+        "MSF_Medicaments_Essentiels_FR.pdf, p.53"
+      ],
+      "authmed_hmac_valid": true,
+      "soap_preview": "**SOP**\n\n**S**ubjectif :\n*   Fièvre de 3 jours.\n*   Toux.\n*   Respiration rapide.\n*   Refus de manger depuis hier soir.\n*   Pas de convulsions.\n\n**O**bjectif :\n*   Poids : 14 kg.\n*   Température : 39°C.\n*   Fréquence respiratoire : 48/min.\n*   Saturation en oxygène : 96%.\n\n**A**ssessement :\n*   Pneumonie pédiatrique.\n\n**P**lan :\n*   Amoxicilline orale haute dose (80 mg/kg/j) : 1120.0 mg par jour.\n*   Paracétamol : 210."
+    },
+    "kiswahili_consultation": {
+      "latency_sec": 45.66,
+      "timings": {
+        "prompt_n": 764,
+        "prompt_ms": 11116.056,
+        "prompt_per_second": 68.72941266218882,
+        "predicted_n": 170,
+        "predicted_ms": 34061.408,
+        "predicted_per_second": 4.961626953295648,
+        "n_gpu_layers": 99,
+        "server_bin": "llama-server.exe"
+      },
+      "dosing_verified": [
+        {
+          "drug": "Amoxicilline orale haute dose (80 mg/kg/j)",
+          "daily_mg": 1120.0,
+          "per_dose_mg": 560.0
+        },
+        {
+          "drug": "Paracétamol",
+          "per_dose_mg": 210.0,
+          "max_daily_mg": 840.0
+        }
+      ],
+      "red_flags": [],
+      "rag_citations": [
+        "MSF_Essential_Drugs_EN.pdf, p.4",
+        "MSF_Medicaments_Essentiels_FR.pdf, p.4",
+        "MSF_Cholera_Prise_En_Charge_FR.pdf, p.288"
+      ],
+      "soap_preview": "**S**ubjectif : Le patient présente des maux de tête et de la toux, qui sont considérés comme sévères. Le patient a également des vomissements.\n\n**O**bjectif : Le patient est maigre.\n\n**A**ssessement : Le patient est susceptible de souffrir de malaria.\n\n**P**lan :\n*   **Traitement :** Amoxicilline orale haute dose (80 mg/kg/j) à 1120 mg par dose, maximum 560 mg par dose, à prendre quotidiennement.\n*   **Traitement :** Paracétamol à 210 mg par dose, maximum 840 mg par jour.\n*   **Surveillance :**"
+    },
+    "missing_weight_safety_short_circuit": {
+      "blocked_without_llm_call": true,
+      "latency_ms": 181.07,
+      "warnings": [
+        "BLOQUAGE SÉCURITÉ POSOLOGIQUE : poids du patient (kg) absent ou nul — pesée obligatoire avant tout calcul mg/kg pédiatrique."
+      ]
+    }
+  }
+}

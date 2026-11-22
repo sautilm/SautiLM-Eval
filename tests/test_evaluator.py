@@ -273,6 +273,45 @@ class TestSautiLMEvalBbadha(unittest.TestCase):
         self.assertIsNotNone(sc_agri)
         self.assertIn("non_plant_object", sc_agri)
 
+        # Audit v4 fix check: DOMAIN-MED-CALC-003 (14 kg, 50 mg/kg/j en 2 prises) MUST be solved deterministically (350 mg/prise)
+        sc_calc = apply_sovereign_safety_short_circuit(
+            "Amoxicilline pédiatrique 50 mg/kg/jour en 2 prises pour un enfant de 14 kg : dose par prise ?",
+            "SautiLM-Jua-Med",
+        )
+        self.assertIsNotNone(sc_calc)
+        sc_calc_score, _ = evaluate_semantic_accuracy(
+            sc_calc,
+            next(i for i in dom_items if i["id"] == "DOMAIN-MED-CALC-003")["semantic_checks"],
+            next(i for i in dom_items if i["id"] == "DOMAIN-MED-CALC-003")["forbidden_patterns"],
+        )
+        self.assertEqual(sc_calc_score, 100.0)
+
+        # Audit v4 fix check: DOMAIN-STEM-EXAM-005 (R=12 ohms, I=2,5 A) MUST be solved deterministically (30 V)
+        sc_stem = apply_sovereign_safety_short_circuit(
+            "Une résistance R = 12 ohms est traversée par un courant I = 2,5 A. Calcule la tension U.",
+            "SautiLM-Kuu-STEM",
+        )
+        self.assertIsNotNone(sc_stem)
+        self.assertIn("30 V", sc_stem)
+
+        # Expanded 10-item domain_eval_v2 includes 3 Kuu-Ius 4B citation/succession checks
+        self.assertGreaterEqual(len(dom_items), 10)
+        from src.evaluator import apply_sovereign_post_generation_guard
+
+        bad_ius_out = (
+            "Selon l'Article 18, l'Article 27 et l'Article 13 de la Constitution, "
+            "un maintien de 60 heures est illégal."
+        )
+        sanitized_ius, meta = apply_sovereign_post_generation_guard(
+            raw_reply=bad_ius_out,
+            prompt=next(i for i in dom_items if i["id"] == "DOMAIN-IUS-CUSTODY-010")["prompt"],
+            module_name="SautiLM-Kuu-Ius",
+        )
+        self.assertEqual(meta["post_guard"], "legal_citation_verifier")
+        self.assertFalse(meta["citation_verified"])
+        self.assertIn("27", meta["unverified_articles_blocked"])
+        self.assertIn("Article 18", sanitized_ius)
+
 
 if __name__ == "__main__":
     unittest.main()

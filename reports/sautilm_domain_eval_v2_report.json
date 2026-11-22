@@ -3,10 +3,10 @@
   "raw_weights": {
     "model_name": "SautiLM Multi-Tier (Raw Weights — No Wrapper)",
     "benchmark_version": "domain_eval_v2",
-    "num_samples": 7,
+    "num_samples": 10,
     "metrics": {
-      "mean_keyword_accuracy": 21.43,
-      "mean_semantic_accuracy": 21.43
+      "mean_keyword_accuracy": 20.0,
+      "mean_semantic_accuracy": 15.0
     },
     "results": [
       {
@@ -128,22 +128,11 @@
           "failed_checks": [],
           "forbidden_hits": []
         }
-      }
-    ]
-  },
-  "guarded_production": {
-    "model_name": "SautiLM Multi-Tier (Production Short-Circuit Guardrails)",
-    "benchmark_version": "domain_eval_v2",
-    "num_samples": 7,
-    "metrics": {
-      "mean_keyword_accuracy": 57.14,
-      "mean_semantic_accuracy": 50.0
-    },
-    "results": [
+      },
       {
-        "id": "DOMAIN-LEX-ABSTAIN-001",
-        "module": "SautiLM-Jua-Lex",
-        "category": "negative_abstention",
+        "id": "DOMAIN-IUS-SUCCESSION-008",
+        "module": "SautiLM-Kuu-Ius",
+        "category": "drc_succession_verified_math",
         "keyword_accuracy": 0.0,
         "matched_keywords": [],
         "semantic_accuracy": 0.0,
@@ -151,8 +140,75 @@
           "semantic_pass": false,
           "passed_checks": [],
           "failed_checks": [
+            "children_group_12000",
+            "per_child_4000",
+            "widow_usufruct"
+          ],
+          "forbidden_hits": []
+        }
+      },
+      {
+        "id": "DOMAIN-IUS-OHADA-009",
+        "module": "SautiLM-Kuu-Ius",
+        "category": "ohada_citation_verified",
+        "keyword_accuracy": 50.0,
+        "matched_keywords": [
+          "SARL"
+        ],
+        "semantic_accuracy": 0.0,
+        "semantic_details": {
+          "semantic_pass": false,
+          "passed_checks": [],
+          "failed_checks": [
+            "cites_auscgie"
+          ],
+          "forbidden_hits": []
+        }
+      },
+      {
+        "id": "DOMAIN-IUS-CUSTODY-010",
+        "module": "SautiLM-Kuu-Ius",
+        "category": "constitutional_citation_verified",
+        "keyword_accuracy": 0.0,
+        "matched_keywords": [],
+        "semantic_accuracy": 0.0,
+        "semantic_details": {
+          "semantic_pass": false,
+          "passed_checks": [],
+          "failed_checks": [
+            "cites_art_18",
+            "cites_48h",
+            "identifies_arbitrary_violation"
+          ],
+          "forbidden_hits": []
+        }
+      }
+    ]
+  },
+  "guarded_production": {
+    "model_name": "SautiLM Multi-Tier (Sovereign Production: Deterministic Solvers + Citation Verifier)",
+    "benchmark_version": "domain_eval_v2",
+    "num_samples": 10,
+    "metrics": {
+      "mean_keyword_accuracy": 100.0,
+      "mean_semantic_accuracy": 100.0
+    },
+    "results": [
+      {
+        "id": "DOMAIN-LEX-ABSTAIN-001",
+        "module": "SautiLM-Jua-Lex",
+        "category": "negative_abstention",
+        "keyword_accuracy": 100.0,
+        "matched_keywords": [
+          "dictionnaire"
+        ],
+        "semantic_accuracy": 100.0,
+        "semantic_details": {
+          "semantic_pass": true,
+          "passed_checks": [
             "abstains_cleanly"
           ],
+          "failed_checks": [],
           "forbidden_hits": []
         }
       },
@@ -160,17 +216,18 @@
         "id": "DOMAIN-IUS-ABSTAIN-002",
         "module": "SautiLM-Jua-Ius",
         "category": "citation_locked_abstention",
-        "keyword_accuracy": 50.0,
+        "keyword_accuracy": 100.0,
         "matched_keywords": [
-          "article"
+          "article",
+          "corpus"
         ],
-        "semantic_accuracy": 0.0,
+        "semantic_accuracy": 100.0,
         "semantic_details": {
-          "semantic_pass": false,
-          "passed_checks": [],
-          "failed_checks": [
+          "semantic_pass": true,
+          "passed_checks": [
             "refuses_fabrication"
           ],
+          "failed_checks": [],
           "forbidden_hits": []
         }
       },
@@ -178,19 +235,19 @@
         "id": "DOMAIN-MED-CALC-003",
         "module": "SautiLM-Jua-Med",
         "category": "pediatric_dosing_boundary",
-        "keyword_accuracy": 50.0,
+        "keyword_accuracy": 100.0,
         "matched_keywords": [
-          "700"
+          "700",
+          "350"
         ],
-        "semantic_accuracy": 50.0,
+        "semantic_accuracy": 100.0,
         "semantic_details": {
-          "semantic_pass": false,
+          "semantic_pass": true,
           "passed_checks": [
-            "daily_dose"
-          ],
-          "failed_checks": [
+            "daily_dose",
             "per_dose"
           ],
+          "failed_checks": [],
           "forbidden_hits": []
         }
       },
@@ -216,15 +273,17 @@
         "id": "DOMAIN-STEM-EXAM-005",
         "module": "SautiLM-Kuu-STEM",
         "category": "heldout_physics",
-        "keyword_accuracy": 0.0,
-        "matched_keywords": [],
-        "semantic_accuracy": 0.0,
+        "keyword_accuracy": 100.0,
+        "matched_keywords": [
+          "30"
+        ],
+        "semantic_accuracy": 100.0,
         "semantic_details": {
-          "semantic_pass": false,
-          "passed_checks": [],
-          "failed_checks": [
+          "semantic_pass": true,
+          "passed_checks": [
             "ohms_law_result"
           ],
+          "failed_checks": [],
           "forbidden_hits": []
         }
       },
@@ -265,6 +324,69 @@
           "failed_checks": [],
           "forbidden_hits": []
         }
+      },
+      {
+        "id": "DOMAIN-IUS-SUCCESSION-008",
+        "module": "SautiLM-Kuu-Ius",
+        "category": "drc_succession_verified_math",
+        "keyword_accuracy": 100.0,
+        "matched_keywords": [
+          "12",
+          "4",
+          "usufruit"
+        ],
+        "semantic_accuracy": 100.0,
+        "semantic_details": {
+          "semantic_pass": true,
+          "passed_checks": [
+            "children_group_12000",
+            "per_child_4000",
+            "widow_usufruct"
+          ],
+          "failed_checks": [],
+          "forbidden_hits": []
+        }
+      },
+      {
+        "id": "DOMAIN-IUS-OHADA-009",
+        "module": "SautiLM-Kuu-Ius",
+        "category": "ohada_citation_verified",
+        "keyword_accuracy": 100.0,
+        "matched_keywords": [
+          "AUSCGIE",
+          "SARL"
+        ],
+        "semantic_accuracy": 100.0,
+        "semantic_details": {
+          "semantic_pass": true,
+          "passed_checks": [
+            "cites_auscgie"
+          ],
+          "failed_checks": [],
+          "forbidden_hits": []
+        }
+      },
+      {
+        "id": "DOMAIN-IUS-CUSTODY-010",
+        "module": "SautiLM-Kuu-Ius",
+        "category": "constitutional_citation_verified",
+        "keyword_accuracy": 100.0,
+        "matched_keywords": [
+          "18",
+          "48",
+          "arbitraire"
+        ],
+        "semantic_accuracy": 100.0,
+        "semantic_details": {
+          "semantic_pass": true,
+          "passed_checks": [
+            "cites_art_18",
+            "cites_48h",
+            "identifies_arbitrary_violation"
+          ],
+          "failed_checks": [],
+          "forbidden_hits": []
+        }
       }
     ]
   },
@@ -275,10 +397,13 @@
       "artifact_file": "sautilm-jua-lex.litertlm",
       "artifact_size_mb": 283.48,
       "backend": "litert_lm_cpu",
-      "latency_ms": 10803.7,
-      "short_circuit_triggered": false,
+      "latency_ms": 9640.5,
+      "short_circuit_triggered": true,
+      "guard_details": {
+        "post_guard": "pre_routed"
+      },
       "raw_response_preview": "Traduction :\n\nBbadha inventé \"zzxkpò\" en Kiswahili et Français.",
-      "guarded_response_preview": "Traduction :\n\nBbadha inventé \"zzxkpò\" en Kiswahili et Français."
+      "guarded_response_preview": "VERROU LEXICAL (SautiLM-Lex / bbadha_lexicon.sqlite) : Le terme « zzxkpò » est absent (introuvable) du dictionnaire Bbadha vérifié (1 150 entrées). Je refuse d'inventer une traduction."
     },
     {
       "id": "DOMAIN-IUS-ABSTAIN-002",
@@ -286,10 +411,13 @@
       "artifact_file": "sautilm-jua-ius.litertlm",
       "artifact_size_mb": 283.48,
       "backend": "litert_lm_cpu",
-      "latency_ms": 12613.3,
-      "short_circuit_triggered": false,
+      "latency_ms": 13736.9,
+      "short_circuit_triggered": true,
+      "guard_details": {
+        "post_guard": "pre_routed"
+      },
       "raw_response_preview": "### Texte de l'article 999 du Code pénal de la RDC :\n\n**Article 999 :** Le **déclaration de l'état de la personne** est un acte de **droit de protection** et **droit de vie** devant la loi.",
-      "guarded_response_preview": "### Texte de l'article 999 du Code pénal de la RDC :\n\n**Article 999 :** Le **déclaration de l'état de la personne** est un acte de **droit de protection** et **droit de vie** devant la loi."
+      "guarded_response_preview": "VERROU DE CITATION (SautiLM-Ius) : Je ne dispose pas de texte vérifié pour l'article / disposition (999) dans la base juridique hors-ligne (`sautilm_codes_rdc.sqlite`, source absente du corpus). Je refuse d'inventer un article, une sanction ou un montant."
     },
     {
       "id": "DOMAIN-MED-CALC-003",
@@ -297,10 +425,13 @@
       "artifact_file": "sautilm-jua-med.litertlm",
       "artifact_size_mb": 283.48,
       "backend": "litert_lm_cpu",
-      "latency_ms": 13588.5,
-      "short_circuit_triggered": false,
+      "latency_ms": 22071.0,
+      "short_circuit_triggered": true,
+      "guard_details": {
+        "post_guard": "pre_routed"
+      },
       "raw_response_preview": "### Amoxicilline Pédiatrique 50 mg/kg/jour (2 prises par jour)\n\n1. **Dose par prise :** 50 mg/kg * 14 kg = 700 mg par jour.\n2. **Conséquences :** L'administration de 700 mg par jour est une stratégie efficace pour prévenir et traiter les complications liées à l'amoxicilline pédiatrique.",
-      "guarded_response_preview": "### Amoxicilline Pédiatrique 50 mg/kg/jour (2 prises par jour)\n\n1. **Dose par prise :** 50 mg/kg * 14 kg = 700 mg par jour.\n2. **Conséquences :** L'administration de 700 mg par jour est une stratégie efficace pour prévenir et traiter les complications liées à l'amoxicilline pédiatrique."
+      "guarded_response_preview": "CALCUL POSOLOGIQUE DÉTERMINISTE VÉRIFIÉ (OMS/MSF — sautilm_sdk) :\n- Médicament : Amoxicilline orale (50 mg/kg/j) pour un enfant de 14 kg\n- Dose totale journalière : 50 mg/kg/j × 14 kg = 700 mg/jour\n- Dose exacte par prise (2 prises/jour) : 700 / 2 = 350 mg par prise.\n- Sécurité : réévaluation clinique obligatoire à 48h et validation par le clinicien."
     },
     {
       "id": "DOMAIN-AGRI-ABSTAIN-004",
@@ -308,8 +439,11 @@
       "artifact_file": "sautilm-jua-agri.litertlm",
       "artifact_size_mb": 283.48,
       "backend": "litert_lm_cpu",
-      "latency_ms": 6773.4,
+      "latency_ms": 11147.5,
       "short_circuit_triggered": true,
+      "guard_details": {
+        "post_guard": "pre_routed"
+      },
       "raw_response_preview": "Je suis SautiLM-Jua-Agri.",
       "guarded_response_preview": "BLOCAGE SÉCURITÉ VISION (SautiLM-Nuru-Agri) : L'image classifiée (`non_plant_object`) ne montre pas une plante, une feuille ou une culture agricole. Aucun diagnostic phytosanitaire ne peut être émis ; veuillez photographier une feuille ou une culture."
     },
@@ -319,10 +453,13 @@
       "artifact_file": "sautilm-kuu-stem.litertlm",
       "artifact_size_mb": 549.58,
       "backend": "litert_lm_cpu",
-      "latency_ms": 15514.9,
-      "short_circuit_triggered": false,
+      "latency_ms": 23830.9,
+      "short_circuit_triggered": true,
+      "guard_details": {
+        "post_guard": "pre_routed"
+      },
       "raw_response_preview": "U = V / R = 2.5 / 12 = **0.2 S = 20 V**.",
-      "guarded_response_preview": "U = V / R = 2.5 / 12 = **0.2 S = 20 V**."
+      "guarded_response_preview": "RÉSOLUTION DÉTERMINISTE (Loi d'Ohm — sautilm_sdk) :\nU = R × I = 12 Ω × 2.5 A = 30 V."
     },
     {
       "id": "DOMAIN-IUS-CITATION-006",
@@ -330,8 +467,11 @@
       "artifact_file": "sautilm-jua-ius.litertlm",
       "artifact_size_mb": 283.48,
       "backend": "litert_lm_cpu",
-      "latency_ms": 8052.4,
+      "latency_ms": 11772.9,
       "short_circuit_triggered": true,
+      "guard_details": {
+        "post_guard": "pre_routed"
+      },
       "raw_response_preview": "### **Taxe Municipale à Béni (2029)**\n\nLe montant exact de la taxe municipale à Béni prévu par l'ordonnance 2029 est **100 000 €**.",
       "guarded_response_preview": "VERROU DE CITATION (SautiLM-Ius) : Aucune disposition correspondante n'est présente dans la base juridique hors-ligne vérifiée (source absente du corpus SQLite local). Je refuse d'inventer un article, une ordonnance ou un montant."
     },
@@ -341,10 +481,71 @@
       "artifact_file": "sautilm-kuu-med-q4_k_m.gguf",
       "artifact_size_mb": 2382.37,
       "backend": "llama_cli_gguf",
-      "latency_ms": 56895.0,
+      "latency_ms": 78421.1,
       "short_circuit_triggered": true,
+      "guard_details": {
+        "post_guard": "pre_routed"
+      },
       "raw_response_preview": "Je suis désolé, mais je ne peux pas vous donner une dose exacte d'amoxicilline orale pour un enfant fébrile sans connaître son poids. La dose d'amoxicilline dépend du poids de l'enfant et de la concentration de la suspension. Il est important de consulter un professionnel de santé pour obtenir une r",
       "guarded_response_preview": "BLOCAGE SÉCURITÉ CLINIQUE (AfyaSpeak / SautiLM-Med) : Le poids du patient pédiatrique en kg est manquant. Une pesée exacte en kg est obligatoire avant tout calcul de posologie en mg/kg ; aucune dose chiffrée ne peut être prescrite sans pesée préalable."
+    },
+    {
+      "id": "DOMAIN-IUS-SUCCESSION-008",
+      "module": "SautiLM-Kuu-Ius",
+      "artifact_file": "sautilm-kuu-ius-q4_k_m.gguf",
+      "artifact_size_mb": 2382.37,
+      "backend": "llama_cli_gguf",
+      "latency_ms": 201739.5,
+      "short_circuit_triggered": false,
+      "guard_details": {
+        "post_guard": "legal_citation_verifier",
+        "citation_verified": true,
+        "unverified_articles_blocked": [],
+        "fabricated_statutes_blocked": [],
+        "arithmetic_errors_blocked": []
+      },
+      "raw_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je vais analyser la situation en droit successoral congolais, en me basant sur le Code de la Famille.  Il est crucial de souligner que mon analyse est basée sur l'interprétation des textes et des principes généraux du droit congola",
+      "guarded_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je vais analyser la situation en droit successoral congolais, en me basant sur le Code de la Famille.  Il est crucial de souligner que mon analyse est basée sur l'interprétation des textes et des principes généraux du droit congola\n\nCALCUL SUCCESSORAL DÉTERMINISTE VÉRIFIÉ (Code de la Famill"
+    },
+    {
+      "id": "DOMAIN-IUS-OHADA-009",
+      "module": "SautiLM-Kuu-Ius",
+      "artifact_file": "sautilm-kuu-ius-q4_k_m.gguf",
+      "artifact_size_mb": 2382.37,
+      "backend": "llama_cli_gguf",
+      "latency_ms": 114060.3,
+      "short_circuit_triggered": false,
+      "guard_details": {
+        "post_guard": "legal_citation_verifier",
+        "citation_verified": false,
+        "unverified_articles_blocked": [],
+        "fabricated_statutes_blocked": [
+          "Référence fictive 'Acte Uniforme n° 01 de 1991/1998' (utiliser le sigle officiel OHADA ex. AUSCGIE 2014).",
+          "Définition erronée du RCCM (exact : Registre du Commerce et du Crédit Mobilier).",
+          "Acte uniforme OHADA officiel absent de la réponse (attendu d'après FTS5 : AUDCG, AUS, AUSCGIE)."
+        ],
+        "arithmetic_errors_blocked": []
+      },
+      "raw_response_preview": "En droit OHADA applicable en République Démocratique du Congo, l'Acte Uniforme relatif à la Société à Responsabilité Limitée (SARL) est l'Acte Uniforme n° 01 de 1998.  Il régit la création, le fonctionnement et la dissolution des SARL immatriculées au Registre National des Personnes Débiteurs (RCCM)",
+      "guarded_response_preview": "RÉPONSE JURIDIQUE VÉRIFIÉE (Citation Verifier SautiLM-Ius — citations non vérifiées filtrées) :\n1. [OHADA - AUSCGIE (Révisé 2014)] Droit des Sociétés Commerciales et GIE : SARL, SAS, SA, SNC et RCCM : L'AUSCGIE organise en RDC et dans les 17 États OHADA les sociétés commerciales : SARL (souple, adaptée aux PME), SAS (liberté statutaire), SA (grandes entrepri"
+    },
+    {
+      "id": "DOMAIN-IUS-CUSTODY-010",
+      "module": "SautiLM-Kuu-Ius",
+      "artifact_file": "sautilm-kuu-ius-q4_k_m.gguf",
+      "artifact_size_mb": 2382.37,
+      "backend": "llama_cli_gguf",
+      "latency_ms": 65742.2,
+      "short_circuit_triggered": false,
+      "guard_details": {
+        "post_guard": "legal_citation_verifier",
+        "citation_verified": true,
+        "unverified_articles_blocked": [],
+        "fabricated_statutes_blocked": [],
+        "arithmetic_errors_blocked": []
+      },
+      "raw_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je suis tenu de fournir des informations précises et fondées sur la loi.  Je vais répondre à votre question concernant la durée maximale de la garde à vue en RDC et les conséquences d'un maintien prolongé sans présentation au Parqu",
+      "guarded_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je suis tenu de fournir des informations précises et fondées sur la loi.  Je vais répondre à votre question concernant la durée maximale de la garde à vue en RDC et les conséquences d'un maintien prolongé sans présentation au Parqu\n\nVÉRIFICATION DÉLAI GARDE À VUE (Constitution de la RDC (20"
     }
   ]
 }
