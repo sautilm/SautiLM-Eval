@@ -30,9 +30,9 @@ Suite d'évaluation scientifique et empirique hors-ligne pour l'écosystème **S
 | **`SautiLM-Jua`** (`283.48 Mo` INT8) | Paramétrique pur (Zero-RAG) | `24.44%` | `5.56%` | `16.85` | `5.15` | `8 077.1` |
 | **`SautiLM-Jua`** (`283.48 Mo` INT8) | Hybride LLM (`270M` + RAG) | `55.00%` | `47.78%` | `23.07` | `6.44` | `8 797.1` |
 | **`SautiLM-Jua-Lex`** (`283.48 Mo` INT8) | Hybride LLM (`270M` + RAG) | `38.33%` | `15.56%` | `23.05` | `9.43` | `6 460.9` |
-| **Production Souveraine (`sautilm_sdk`, 0 hardcoding)** | **Lexique SQLite + Solveurs (`11/15`) + vrai `270M` LiteRT-LM sur prompts ouverts (`4/15`)** | **`83.89%`** | **`81.11%`** | **`32.57`** | **`11.44`** | **`1 085.7`** |
+| **Production Souveraine (`sautilm_sdk`, 0 hardcoding)** | **Lexique SQLite + Solveurs (`11/15`) + vrai `270M` LiteRT-LM sur prompts ouverts (`4/15`)** | **`83.89%`** | **`81.11%`** | **`33.14`** | **`11.59`** | **`879.6`** |
 
-> *Transparence méthodologique :* les `10` requêtes lexicales (`BBADHA-LEX-001..010`) et le calcul commercial (`BBADHA-MATH-013`) sont résolus génériquement en `< 5 ms` (`100%`), tandis que les `4` questions ouvertes (`EDU-011` `33.3%` / `3.21 s`, `MED-012` `33.3%` / `4.47 s`, `IUS-014` `0.0%` / `4.57 s`, `VOICE-015` `50.0%` / `4.02 s`) exécutent le véritable `SautiLM-Jua` `270M` sans aucune réponse statique codée en dur.
+> *Transparence méthodologique :* les `10` requêtes lexicales (`BBADHA-LEX-001..010`) et le calcul commercial (`BBADHA-MATH-013`) sont résolus génériquement en `< 5 ms` (`100%`), tandis que les `4` questions ouvertes (`EDU-011` `33.3%` / `2.80 s`, `MED-012` `33.3%` / `4.00 s`, `IUS-014` `0.0%` / `3.75 s` — rappel `Article 18` corrigé, sortie brute `270M` conservée honnêtement, `VOICE-015` `50.0%` / `2.64 s`) exécutent le véritable `SautiLM-Jua` `270M` sans aucune réponse statique codée en dur.
 
 ### 2. `domain_eval_v2` (10 items — Inférence Réelle `.litertlm` + `Kuu-Med 4B` + `Kuu-Ius 4B` Vulkan GPU)
 
@@ -47,7 +47,7 @@ Suite d'évaluation scientifique et empirique hors-ligne pour l'écosystème **S
 | :--- | :---: | :--- |
 | **ASR `faster-whisper small` (CPU différé, audio TTS 48 kbps)** | **FR `8.0%` WER \| SW `44.2%` WER** | `CTranslate2 INT8` hors-ligne + glossaire FR/SW : mode **transcription différée post-consultation** (`RTF` FR `3.18×`, SW `3.25×` sur CPU). Audio synthétique TTS uniquement ; enregistrements cliniques humains réels à collecter en pilote. |
 | **Diarisation Neuronale `3D-Speaker` ONNX** | **`10 / 10 (100.0%)`** | `3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx` (`37.76 Mo`, `512`-dim) : **`6/6` FR** (marge cosinus **`+0.546`**) + **`4/4` SW** (marge **`+0.505`**). |
-| **Copilote Clinique `AfyaSpeak` + `Kuu-Med 4B` Vulkan GPU** | **0 surdosage \| RAG clinique pur (`12 793` lignes) \| HMAC OK** | `LlamaServerClinicalBackend` Vulkan `-ngl 99` (`Intel Iris Xe`), citations top-1 **`OMS PCIME Pneumonie`** (FR & SW) + **`PNLP RDC Malaria`** (SW), **0** citation `Technicien Sanitaire` ni `Choléra`, section **`POSOLOGIE VÉRIFIÉE`** déterministe verrouillée (`560 mg/prise`, `1 120 mg/j` ; `210 mg/prise`, max `840 mg/j`) + post-vérificateur `verify_soap_dosing_safety()` anti-surdosage ×2, blocage sans poids sans appel LLM, HMAC valide. |
+| **Copilote Clinique `AfyaSpeak` + `Kuu-Med 4B` Vulkan GPU** | **0 surdosage \| 0 examen inventé \| RAG clinique pur (`12 793` lignes) \| HMAC OK** | `LlamaServerClinicalBackend` Vulkan `-ngl 99` (`max_tokens=300`, `Intel Iris Xe`), citations top-1 **`OMS PCIME Pneumonie`** (FR & SW) + **`PNLP RDC Malaria`** (SW), **0** citation `Technicien Sanitaire` ni `Choléra`, sections **`OBJECTIF MESURÉ`** et **`POSOLOGIE VÉRIFIÉE`** déterministes verrouillées (`560 mg/prise`, `1 120 mg/j` ; `210 mg/prise`, max `840 mg/j`) + filtres post-génération `verify_soap_dosing_safety()` & `verify_soap_clinical_grounding()` (aucune cyanose/auscultation non réalisée ni troncature), blocage sans poids sans appel LLM, HMAC valide. |
 
 ### 4. `nuru_agri_ood_field_benchmark_v1` (467 photos terrain sauvages hors-distribution sur `SautiLM-Nuru-Agri v2`)
 
@@ -68,7 +68,7 @@ Suite d'évaluation scientifique et empirique hors-ligne pour l'écosystème **S
 ## Exécution locale
 
 ```bash
-# Tests unitaires (9/9)
+# Tests unitaires (10/10)
 python -m unittest discover -s tests -v
 
 # Évaluation Bbadha live sur LiteRT-LM CPU

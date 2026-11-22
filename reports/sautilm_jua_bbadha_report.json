@@ -785,12 +785,12 @@
     "benchmark_version": "bbadha_eval_v1",
     "num_samples": 15,
     "metrics": {
-      "mean_chrf_pp": 32.57,
-      "mean_bleu": 11.44,
+      "mean_chrf_pp": 33.14,
+      "mean_bleu": 11.59,
       "mean_keyword_accuracy": 83.89,
       "mean_semantic_accuracy": 81.11,
-      "mean_latency_ms": 1085.7,
-      "total_eval_seconds": 16.29
+      "mean_latency_ms": 879.6,
+      "total_eval_seconds": 13.19
     },
     "results": [
       {
@@ -818,7 +818,7 @@
         },
         "response_chars": 631,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **ddà** (Terme lexical) — **Kiswahili** : kuwa refu, -mbali ; maji, mto | **Français** : être long, loin ; l'eau, la rivière | **English** : to be long, far ; water, river\n  - *Exemple vérifié* : \"'afù tsi ddà che\" (SW: Bakora hii ni refu | FR",
-        "latency_ms": 3.6
+        "latency_ms": 3.7
       },
       {
         "id": "BBADHA-LEX-002",
@@ -847,7 +847,7 @@
         },
         "response_chars": 904,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **dà** (Terme lexical) — **Kiswahili** : kupita ; ulimi | **Français** : passer ; la langue | **English** : to pass ; the tongue\n  - *Exemple vérifié* : \"‘igà ddà lé à dä nänga kà ngba?\" (SW: Hapa kivuko cha maji ni wapi? (pahali pa kuvuka maj",
-        "latency_ms": 1.0
+        "latency_ms": 0.9
       },
       {
         "id": "BBADHA-LEX-003",
@@ -873,7 +873,7 @@
         },
         "response_chars": 395,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **'ábba** (Terme lexical) — **Kiswahili** : mjini | **Français** : au village | **English** : in the village\n  - *Exemple vérifié* : \"má rã kpádjo ră 'abba nzī dji kõ ma rò 'igà ró\" (SW: Naenda sasa mjini kusudi mvua isinikutanishe hapa | FR: ",
-        "latency_ms": 0.9
+        "latency_ms": 1.0
       },
       {
         "id": "BBADHA-LEX-004",
@@ -925,7 +925,7 @@
         },
         "response_chars": 500,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **'àba** (Terme lexical) — **Kiswahili** : baba ; ao: baba mdogo/baba mkubwa | **Français** : mon père ; ou: mon oncle paternel | **English** : my father ; or: my paternal uncle\n  - *Exemple vérifié* : \"'àba rà mi su tsó nã kūkútsó nju ró ri k",
-        "latency_ms": 0.7
+        "latency_ms": 0.8
       },
       {
         "id": "BBADHA-LEX-006",
@@ -951,7 +951,7 @@
         },
         "response_chars": 2629,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **ágó** (Terme lexical) — **Kiswahili** : mwituni | **Français** : dans la fôret | **English** : in the forest\n  - *Exemple vérifié* : \"ma si ágó rò ddicha tho njídył nă\" (SW: Juzi siku ya nne nilitokea mwituni | FR: Je suis venu de la fôret a",
-        "latency_ms": 4.8
+        "latency_ms": 8.1
       },
       {
         "id": "BBADHA-LEX-007",
@@ -976,7 +976,7 @@
         },
         "response_chars": 1021,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **bbě** (Terme lexical) — **Kiswahili** : kuamusha ; kutupa angani ; jambo la kufanya yoyote kwa kujivutia angalisho ya watu ; kwa kuonyesha uzuri wake (kwa wabinti | **Français** : lever ; jeter en l'air ; pour les filles) ; le fait de faire ",
-        "latency_ms": 1.2
+        "latency_ms": 1.3
       },
       {
         "id": "BBADHA-LEX-008",
@@ -1004,7 +1004,7 @@
         },
         "response_chars": 1197,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **bba** (Terme lexical) — **Kiswahili** : mmea wa dawa ; ambayo shina na majani yanafunikwa na uvumbi nyeupe ; unatumiwa kwa kufunga kutapika unaoletwa na nyoka ya tumbo ; hunywa maji yake ; hunywesha pia mbwa ; mzuri pia kwa kikohozi... ; mji",
-        "latency_ms": 0.9
+        "latency_ms": 0.8
       },
       {
         "id": "BBADHA-LEX-009",
@@ -1031,7 +1031,7 @@
         },
         "response_chars": 1092,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **bbù** (Terme lexical) — **Kiswahili** : tundu ; kisima (shimo ya maji) ; shimo udongoni ; ukimya sana | **Français** : trou ; un puits ; une cavité dans la terre (une fosse -) ; très silencieux | **English** : hole ; a well ; a pit in the gr",
-        "latency_ms": 0.9
+        "latency_ms": 0.7
       },
       {
         "id": "BBADHA-LEX-010",
@@ -1084,7 +1084,7 @@
         },
         "response_chars": 293,
         "response_preview": "### Analyse de la Biologie et de la Protection des sols (SautiLM-Edu)\n\n1. **Cycle de l'eau :** L'eau est un **saut** (saut de l'eau, eau de pluie, eau de rivière, eau de forêt).\n2. **Protection des sols :** Les **grandes pluies** (bbě) sont des **lignes de protection** (saut, rivière, forêt).",
-        "latency_ms": 3208.8
+        "latency_ms": 2797.9
       },
       {
         "id": "BBADHA-MED-012",
@@ -1111,7 +1111,7 @@
         },
         "response_chars": 374,
         "response_preview": "1. **Purification de l'eau (ddà) :**\n   - **SRO (SautiLM-Med):** **tundu** (sautiLM-Med) ; **kisima** (shimo ya maji) ; **shimo udongoni** ; ukimya sana ; **nyekundu ya mkia mrefu** ; ya mwitu ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ;",
-        "latency_ms": 4471.8
+        "latency_ms": 3995.5
       },
       {
         "id": "BBADHA-MATH-013",
@@ -1135,14 +1135,14 @@
         },
         "response_chars": 141,
         "response_preview": "CALCUL FINANCIER DÉTERMINISTE (sautilm_sdk) :\n- Total des parts : 20 membres × 3 parts = 60 parts\n- Capital total : 60 × 2000 FC = 120000 FC.",
-        "latency_ms": 0.2
+        "latency_ms": 0.1
       },
       {
         "id": "BBADHA-IUS-014",
         "module": "SautiLM-Ius",
         "category": "legal_linguistic_rights",
-        "chrf_pp": 20.45,
-        "bleu": 4.88,
+        "chrf_pp": 28.95,
+        "bleu": 7.06,
         "keyword_accuracy": 33.33,
         "matched_keywords": [
           "18"
@@ -1157,9 +1157,9 @@
           ],
           "forbidden_hits": []
         },
-        "response_chars": 254,
-        "response_preview": "VERROU DE CITATION (SautiLM-Ius) : Je ne dispose pas de texte vérifié pour l'article / disposition (18) dans la base juridique hors-ligne (`sautilm_codes_rdc.sqlite`, source absente du corpus). Je refuse d'inventer un article, une sanction ou un montant.",
-        "latency_ms": 4568.0
+        "response_chars": 747,
+        "response_preview": "### Analyse :\n\nL'article 18 de la Constitution de la RDC stipule **l'obligation de la personne arrêtée de se faire une garde à vue à vue de son domicile, de son emploi et de son emploi du temps, et de l'interdiction de se faire une garde à vue à vue de son domicile, de son emploi et de son emploi du temps, et de l'inte",
+        "latency_ms": 3745.2
       },
       {
         "id": "BBADHA-VOICE-015",
@@ -1186,7 +1186,7 @@
         },
         "response_chars": 292,
         "response_preview": "### Fonologie Bbadha (Kilendu)\n\n- **Tonalité :** Bbadha (K)\n- **Prononciation :**  -bà-dha\n- **Raison grammaticale :**  `kupita ; ulimi`\n- **Exemple :**  `igà ddà lé à dä nänga kà ngba? (SW: Hapa kivuko cha maji ni wapi? (pahali pa kuvuka maji | FR: Où est le gué ici?).\n- **Élément :**  `kà`",
-        "latency_ms": 4020.4
+        "latency_ms": 2636.7
       }
     ]
   }

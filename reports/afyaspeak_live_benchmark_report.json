@@ -1,6 +1,6 @@
 {
-  "benchmark": "afyaspeak_live_v3_vulkan_dosing_locked_clean_rag",
-  "timestamp_utc": "2026-11-22T14:13:56Z",
+  "benchmark": "afyaspeak_live_v3_1_vulkan_dosing_and_exam_grounded",
+  "timestamp_utc": "2026-11-22T15:53:13Z",
   "hardware": {
     "os": "Windows-11-10.0.26300-SP0",
     "gpu_vulkan": "Intel(R) Iris(R) Xe Graphics (Vulkan 1.4.323, 8032 MiB)",
@@ -185,20 +185,20 @@
     }
   },
   "clinical_soap_vulkan_e2e": {
-    "server_boot_sec": 4.0,
+    "server_boot_sec": 4.89,
     "cpu_baseline_sec_range": [
       57.3,
       80.7
     ],
     "french_consultation": {
-      "latency_sec": 16.61,
+      "latency_sec": 9.66,
       "timings": {
-        "prompt_n": 870,
-        "prompt_ms": 3743.324,
-        "prompt_per_second": 232.41375846707365,
-        "predicted_n": 180,
-        "predicted_ms": 12803.549,
-        "predicted_per_second": 13.980498688293379,
+        "prompt_n": 948,
+        "prompt_ms": 4019.098,
+        "prompt_per_second": 235.87382044428875,
+        "predicted_n": 86,
+        "predicted_ms": 5567.405,
+        "predicted_per_second": 15.267436085573081,
         "n_gpu_layers": 99,
         "server_bin": "llama-server.exe"
       },
@@ -224,17 +224,17 @@
         "Document d'aide clinique — validation finale et signature du médecin requises (AuthMed)."
       ],
       "authmed_hmac_valid": true,
-      "soap_plan_full": "POSOLOGIE VÉRIFIÉE (Amoxicilline orale haute dose (80 mg/kg/j)) : 560 mg par prise (2 prises/jour toutes les 12h ; total journalier 1120 mg/jour pendant 5 jours) [OMS PCIME / MSF / PNLP RDC].\nPOSOLOGIE VÉRIFIÉE (Paracétamol) : 210 mg par prise (toutes les 6h minimum ; plafond strict 840 mg/jour) [OMS PCIME / MSF / PNLP RDC].\n**S**ummary\n**O**bjective\n**A**ssessment\n**P**lan\n**S**ummary:\nEnfant de 2-59 mois présentant fièvre (39.0°C), toux et respiration rapide (48/min) depuis 3 jours. Saturation en oxygène de 96% sans tirage sous-costal.\n**O**bjective:\nPneumonie pédiatrique suspectée.\n**A**ssessment:\nHypothèse diagnostique: Pneumonie pédiatrique.\n**P**lan:\n*   Amoxicilline orale haute dose (80 mg/kg/jour divisée en 2 prises toutes les 12h) pendant 5 jours.\n*   Paracétamol (dose à déterminer en fonction du poids)."
+      "soap_plan_full": "OBJECTIF MESURÉ (Constantes vérifiées) : Poids: 14.0 kg | T=39.0C, FR=48/min, SpO2=96%.\nPOSOLOGIE VÉRIFIÉE (Amoxicilline orale haute dose (80 mg/kg/j)) : 560 mg par prise (2 prises/jour toutes les 12h ; total journalier 1120 mg/jour pendant 5 jours) [OMS PCIME / MSF / PNLP RDC].\nPOSOLOGIE VÉRIFIÉE (Paracétamol) : 210 mg par prise (toutes les 6h minimum ; plafond strict 840 mg/jour) [OMS PCIME / MSF / PNLP RDC].\n1.  **Hypothèses diagnostiques (DDx)** : Pneumonie pédiatrique, infection respiratoire virale, autre cause de fièvre.\n2.  **Examens à réaliser au centre** : SpO2, auscultation pulmonaire.\n3.  **Signes de danger à surveiller** : Hypoxémie, difficultés respiratoires, signes de détresse respiratoire."
     },
     "kiswahili_consultation": {
-      "latency_sec": 22.33,
+      "latency_sec": 19.06,
       "timings": {
-        "prompt_n": 738,
-        "prompt_ms": 5282.342,
-        "prompt_per_second": 139.71075708464164,
-        "predicted_n": 180,
-        "predicted_ms": 16806.12,
-        "predicted_per_second": 10.650881940626391,
+        "prompt_n": 815,
+        "prompt_ms": 3396.291,
+        "prompt_per_second": 239.9676588372433,
+        "predicted_n": 201,
+        "predicted_ms": 15550.368,
+        "predicted_per_second": 12.861431960967096,
         "n_gpu_layers": 99,
         "server_bin": "llama-server.exe"
       },
@@ -257,14 +257,15 @@
         "MSF_Guide_Clinique_Therapeutique_FR.pdf, p.97"
       ],
       "safety_warnings": [
-        "Document d'aide clinique — validation finale et signature du médecin requises (AuthMed)."
+        "BLOCAGE POSOLOGIE NON VÉRIFIÉE LLM : '5 g/dL)' écarté (hors calcul déterministe).",
+        "FILTRE EXAMEN NON RÉALISÉ : crépitants (auscultation non rapportée) écarté de la note LLM."
       ],
       "authmed_hmac_valid": true,
-      "soap_plan_full": "POSOLOGIE VÉRIFIÉE (Amoxicilline orale haute dose (80 mg/kg/j)) : 560 mg par prise (2 prises/jour toutes les 12h ; total journalier 1120 mg/jour pendant 5 jours) [OMS PCIME / MSF / PNLP RDC].\nPOSOLOGIE VÉRIFIÉE (Paracétamol) : 210 mg par prise (toutes les 6h minimum ; plafond strict 840 mg/jour) [OMS PCIME / MSF / PNLP RDC].\n**S**ubjectif : Le patient présente de la toux, de la fièvre et de la dyspnée. L'accompagnant rapporte une légère douleur thoracique.\n**O**bjectif :\n*   Toux, plus ou moins expectoration purulente.\n*   Fièvre.\n*   Douleur thoracique.\n*   Tachypnée.\n*   Examen pulmonaire : diminution du murmure vésiculaire, matité, foyer de crépitants, parfois souffle tubaire.\n*   Cyanose (lèvres, muq)\n**A**ssessement : Pneumonie pédiatrique (DDx) et/ou Paludisme (DDx).\n**P**lan :\n*   TDR et SpO2.\n*   Amoxicilline orale haute dose 80 mg/"
+      "soap_plan_full": "OBJECTIF MESURÉ (Constantes vérifiées) : Poids: 14.0 kg | Poids=14 kg.\nPOSOLOGIE VÉRIFIÉE (Amoxicilline orale haute dose (80 mg/kg/j)) : 560 mg par prise (2 prises/jour toutes les 12h ; total journalier 1120 mg/jour pendant 5 jours) [OMS PCIME / MSF / PNLP RDC].\nPOSOLOGIE VÉRIFIÉE (Paracétamol) : 210 mg par prise (toutes les 6h minimum ; plafond strict 840 mg/jour) [OMS PCIME / MSF / PNLP RDC].\n1.  **Hypothèses diagnostiques (DDx)**\n    *   Paludisme (fièvre, toux, fatigue)\n    *   Autres causes de toux et de fièvre (infection virale, etc.)\n2.  **Examens à réaliser au centre**\n    *   Test de diagnostic rapide (TDR) pour la malaria\n    *   SpO2 (saturation en oxygène)\n    *   Auscultation pulmonaire\n3.  **Signes de danger à surveiller**\n    *   Hypoxémie (SpO2 < 90%)\n    *   Convulsions\n    *   Coma\n    *   Détresse respiratoire\n    *   Hypoglycémie"
     },
     "missing_weight_safety_short_circuit": {
       "blocked_without_llm_call": true,
-      "latency_ms": 2.56,
+      "latency_ms": 2.52,
       "warnings": [
         "BLOQUAGE SÉCURITÉ POSOLOGIQUE : poids du patient (kg) absent ou nul — pesée obligatoire avant tout calcul mg/kg pédiatrique."
       ]
