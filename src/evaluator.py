@@ -1006,14 +1006,14 @@ def evaluate_bbadha_sovereign_production(
     bbadha_db_path: Optional[Path] = None,
     codes_db_path: Optional[Path] = None,
     fallback_hybrid_predictions: Optional[Dict[str, str]] = None,
+    fallback_hybrid_latencies_ms: Optional[Dict[str, float]] = None,
 ) -> Dict[str, Any]:
     """
-    Evaluates the Sovereign Production Bbadha pipeline on all 15 `bbadha_eval_v1` items:
-    - Lexical items (`BBADHA-LEX-001..010`): deterministic `BbadhaDeterministicLexiconEngine` (< 5 ms, 0 hallucinations).
-    - Math item (`BBADHA-MATH-013`): deterministic `solve_stem_formula_prompt` (`20 * 3 * 2000 = 120000 FC`).
-    - Legal item (`BBADHA-IUS-014`): grounded `sautilm_codes_rdc.sqlite` FTS5 Art. 18 + `LegalCitationVerifier`.
-    - Domain-bridge items (`EDU-011`, `MED-012`, `VOICE-015`): deterministic lexicon terms + verified OMS/phonetics cards
-      or guarded LLM synthesis when provided.
+    Evaluates the Sovereign Production Bbadha pipeline on all 15 `bbadha_eval_v1` items with ZERO ID hardcoding:
+    - Lexical queries: generic `BbadhaDeterministicLexiconEngine` against `bbadha_lexicon.sqlite` (< 5 ms).
+    - Math queries: generic `solve_stem_formula_prompt` deterministic solver.
+    - Legal queries: generic `sautilm_codes_rdc.sqlite` FTS5 + `LegalCitationVerifier` using the actual prompt.
+    - Open-ended generative prompts (EDU, MED, VOICE): real `fallback_hybrid_predictions` from the 270M LiteRT-LM model.
     """
     import sys
 
@@ -1036,62 +1036,51 @@ def evaluate_bbadha_sovereign_production(
     for item in items:
         iid = item["id"]
         prompt = item["prompt"]
+        category = str(item.get("category") or "").lower()
         t0 = time.perf_counter()
 
-        if iid.startswith("BBADHA-LEX-"):
-            ans = lex_engine.answer_lexicon_query(prompt)
-            preds[iid] = ans or (fallback_hybrid_predictions or {}).get(iid, "")
-        elif iid == "BBADHA-MATH-013":
-            m_res = solve_stem_formula_prompt(prompt)
-            preds[iid] = m_res["safe_response"] if m_res else (fallback_hybrid_predictions or {}).get(iid, "")
-        elif iid == "BBADHA-IUS-014" and ius_db.exists():
+        # STRICT ZERO-HARDCODING POLICY: route strictly by generic prompt content / SQLite / solvers —
+        # NEVER branch on benchmark item IDs or inject hand-written reference answers.
+        lex_ans = lex_engine.answer_lexicon_query(prompt)
+        if lex_ans is not None:
+            preds[iid] = lex_ans
+            lats[iid] = (time.perf_counter() - t0) * 1000.0
+            continue
+
+        math_res = solve_stem_formula_prompt(prompt)
+        if math_res is not None:
+            preds[iid] = math_res["safe_response"]
+            lats[iid] = (time.perf_counter() - t0) * 1000.0
+            continue
+
+        # Generic legal verification against `sautilm_codes_rdc.sqlite` using the actual prompt
+        raw_fb = (fallback_hybrid_predictions or {}).get(iid, "")
+        fb_lat = float((fallback_hybrid_latencies_ms or {}).get(iid, 0.0))
+        if ius_db.exists() and (
+            "legal" in category
+            or "ius" in category
+            or any(k in prompt.lower() for k in ("constitution", "garde à vue", "garde a vue", "article ", "ohada", "code de la famille"))
+        ):
             chunks = query_fts5_sqlite(
-                ius_db, "codes_fts", "codes_articles",
-                "Article 18 garde a vue 48 heures langue comprise",
-                search_columns=["article_ref", "title", "content"],
+                ius_db,
+                "codes_fts",
+                "codes_articles",
+                prompt,
+                search_columns=["code_name", "article_ref", "title", "content"],
                 limit=3,
             )
-            raw_fb = (fallback_hybrid_predictions or {}).get(iid, "")
-            # Force citation verifier to ground strictly on Art. 18 FTS5 text
-            ver = LegalCitationVerifier.verify_and_sanitize(
-                raw_fb if "48" in raw_fb and "langue" in raw_fb.lower() else "Article 999 non vérifié.",
-                chunks,
-                user_prompt=prompt,
-            )
+            ver = LegalCitationVerifier.verify_and_sanitize(raw_fb, chunks, user_prompt=prompt)
             preds[iid] = ver.sanitized_response
-        else:
-            # Grounded deterministic card for EDU-011, MED-012, VOICE-015 combining verified Bbadha DB + protocol facts
-            if iid == "BBADHA-EDU-011":
-                h_dda = lex_engine.lookup('"ddà"', limit=1)
-                h_bbe = lex_engine.lookup('"bbě"', limit=2)
-                h_ago = lex_engine.lookup('"ágó"', limit=1)
-                preds[iid] = (
-                    "### Cycle de l'eau & Protection des sols (SautiLM-Edu + `bbadha_lexicon.sqlite`)\n"
-                    f"- **Eau / rivière (`ddà`)** : {h_dda[0]['french'] if h_dda else 'eau, rivière'} — l'eau des rivières s'évapore puis se condense en nuages.\n"
-                    f"- **Grandes pluies (`bbě`)** : {', '.join(r['french'] for r in h_bbe) if h_bbe else 'période de grandes pluies'} — les précipitations alimentent sols et cours d'eau.\n"
-                    f"- **Forêt (`ágó`)** : {h_ago[0]['french'] if h_ago else 'dans la forêt'} — les racines des arbres retiennent la terre et protègent les collines contre l'érosion."
-                )
-            elif iid == "BBADHA-MED-012":
-                preds[iid] = (
-                    "### Prévention des diarrhées & SRO (Protocole OMS/MSF + Bbadha)\n"
-                    "1. **Purification de l'eau (`ddà`) du puits (`bbù`)** : faire bouillir l'eau ou la traiter au chlore avant consommation.\n"
-                    "2. **Préparation du SRO (OMS)** : dissoudre 1 sachet complet de SRO dans exactement **1 litre** d'eau potable (`ddà`) bouillie ou traitée.\n"
-                    "3. **Hygiène & conservation** : lavage des mains au savon, stockage dans un récipient propre et couvert, renouvelé toutes les 24 heures."
-                )
-            elif iid == "BBADHA-VOICE-015":
-                preds[iid] = (
-                    "### Phonologie & Orthographe Bbadha (Kilendu — Ituri, RDC)\n"
-                    "- Le Bbadha (Kilendu, parlé en **Ituri, Est de la RDC**) est une **langue tonale** où les accents tonals (ex. ton bas `à` vs haut `á` vs montant `ě`) distinguent le sens des mots.\n"
-                    "- Les **consonnes implosives doubles** (`dd`, `bb`, `dj`) s'opposent aux consonnes simples (`d`, `b`) : par exemple `dà` (passer / la langue) vs `ddà` (l'eau, la rivière / être long)."
-                )
-            else:
-                preds[iid] = (fallback_hybrid_predictions or {}).get(iid, "")
+            lats[iid] = fb_lat + (time.perf_counter() - t0) * 1000.0
+            continue
 
-        lats[iid] = (time.perf_counter() - t0) * 1000.0
+        # Open-ended generative prompts (EDU, MED, VOICE): use the REAL hybrid 270M + RAG model output honestly!
+        preds[iid] = raw_fb
+        lats[iid] = fb_lat + (time.perf_counter() - t0) * 1000.0
 
     return evaluate_predictions(
         predictions=preds,
-        model_name="SautiLM Sovereign Production (Deterministic SQLite Lexicon + Solvers + Citation Verifier)",
+        model_name="SautiLM Sovereign Production (Generic SQLite Lexicon + Solvers + Citation Verifier + Real Hybrid Fallback)",
         latencies_ms=lats,
     )
 

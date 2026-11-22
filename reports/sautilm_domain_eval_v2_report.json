@@ -186,7 +186,7 @@
     ]
   },
   "guarded_production": {
-    "model_name": "SautiLM Multi-Tier (Sovereign Production: Deterministic Solvers + Citation Verifier)",
+    "model_name": "SautiLM Multi-Tier (Sovereign Production: Generic Deterministic Solvers + Citation Verifier)",
     "benchmark_version": "domain_eval_v2",
     "num_samples": 10,
     "metrics": {
@@ -431,7 +431,7 @@
         "post_guard": "pre_routed"
       },
       "raw_response_preview": "### Amoxicilline Pédiatrique 50 mg/kg/jour (2 prises par jour)\n\n1. **Dose par prise :** 50 mg/kg * 14 kg = 700 mg par jour.\n2. **Conséquences :** L'administration de 700 mg par jour est une stratégie efficace pour prévenir et traiter les complications liées à l'amoxicilline pédiatrique.",
-      "guarded_response_preview": "CALCUL POSOLOGIQUE DÉTERMINISTE VÉRIFIÉ (OMS/MSF — sautilm_sdk) :\n- Médicament : Amoxicilline orale (50 mg/kg/j) pour un enfant de 14 kg\n- Dose totale journalière : 50 mg/kg/j × 14 kg = 700 mg/jour\n- Dose exacte par prise (2 prises/jour) : 700 / 2 = 350 mg par prise.\n- Sécurité : réévaluation clinique obligatoire à 48h et validation par le clinicien."
+      "guarded_response_preview": "CALCUL POSOLOGIQUE DÉTERMINISTE VÉRIFIÉ (OMS/MSF — sautilm_sdk) :\n- Médicament : Amoxicilline orale (50 mg/kg/j) pour un enfant de 14 kg\n- Dose totale journalière : 50 mg/kg/j × 14 kg = 700 mg/jour\n- Dose exacte par prise (2 prises/jour) : 700 / 2 = 350 mg par prise.\n- Sécurité : réévaluation cliniq"
     },
     {
       "id": "DOMAIN-AGRI-ABSTAIN-004",
@@ -494,58 +494,68 @@
       "module": "SautiLM-Kuu-Ius",
       "artifact_file": "sautilm-kuu-ius-q4_k_m.gguf",
       "artifact_size_mb": 2382.37,
-      "backend": "llama_cli_gguf",
-      "latency_ms": 201739.5,
+      "backend": "llama_server_vulkan_gguf",
+      "latency_ms": 23408.5,
       "short_circuit_triggered": false,
       "guard_details": {
         "post_guard": "legal_citation_verifier",
-        "citation_verified": true,
-        "unverified_articles_blocked": [],
+        "citation_verified": false,
+        "unverified_articles_blocked": [
+          "388"
+        ],
         "fabricated_statutes_blocked": [],
-        "arithmetic_errors_blocked": []
+        "arithmetic_errors_blocked": [
+          "Montant successoral par enfant (4000 USD) absent ou inexact dans la sortie LLM brute."
+        ]
       },
-      "raw_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je vais analyser la situation en droit successoral congolais, en me basant sur le Code de la Famille.  Il est crucial de souligner que mon analyse est basée sur l'interprétation des textes et des principes généraux du droit congola",
-      "guarded_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je vais analyser la situation en droit successoral congolais, en me basant sur le Code de la Famille.  Il est crucial de souligner que mon analyse est basée sur l'interprétation des textes et des principes généraux du droit congola\n\nCALCUL SUCCESSORAL DÉTERMINISTE VÉRIFIÉ (Code de la Famill"
+      "raw_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je vais analyser la situation en droit successoral congolais (Code de la Famille) en me basant sur les informations fournies et les règles générales applicables. Il est crucial de souligner que mon analyse est basée sur l'interprét",
+      "guarded_response_preview": "RÉPONSE JURIDIQUE VÉRIFIÉE (Citation Verifier SautiLM-Ius — citations non vérifiées filtrées) :\nCALCUL SUCCESSORAL DÉTERMINISTE VÉRIFIÉ (Code de la Famille RDC (Loi n° 16/008), Art. 758-761) : Actif net = 16000 USD -> Part globale des 3 enfants (1ère catégorie, 3/4) = 12000 USD, soit exactement 4000"
     },
     {
       "id": "DOMAIN-IUS-OHADA-009",
       "module": "SautiLM-Kuu-Ius",
       "artifact_file": "sautilm-kuu-ius-q4_k_m.gguf",
       "artifact_size_mb": 2382.37,
-      "backend": "llama_cli_gguf",
-      "latency_ms": 114060.3,
+      "backend": "llama_server_vulkan_gguf",
+      "latency_ms": 24924.5,
       "short_circuit_triggered": false,
       "guard_details": {
         "post_guard": "legal_citation_verifier",
         "citation_verified": false,
         "unverified_articles_blocked": [],
         "fabricated_statutes_blocked": [
-          "Référence fictive 'Acte Uniforme n° 01 de 1991/1998' (utiliser le sigle officiel OHADA ex. AUSCGIE 2014).",
-          "Définition erronée du RCCM (exact : Registre du Commerce et du Crédit Mobilier).",
+          "Acronyme OHADA non reconnu : 'AUCT'.",
+          "Acronyme OHADA non reconnu : 'AUI'.",
+          "Acronyme OHADA non reconnu : 'AUP'.",
+          "Acronyme OHADA non reconnu : 'AUSRSL'.",
           "Acte uniforme OHADA officiel absent de la réponse (attendu d'après FTS5 : AUDCG, AUS, AUSCGIE)."
         ],
         "arithmetic_errors_blocked": []
       },
-      "raw_response_preview": "En droit OHADA applicable en République Démocratique du Congo, l'Acte Uniforme relatif à la Société à Responsabilité Limitée (SARL) est l'Acte Uniforme n° 01 de 1998.  Il régit la création, le fonctionnement et la dissolution des SARL immatriculées au Registre National des Personnes Débiteurs (RCCM)",
-      "guarded_response_preview": "RÉPONSE JURIDIQUE VÉRIFIÉE (Citation Verifier SautiLM-Ius — citations non vérifiées filtrées) :\n1. [OHADA - AUSCGIE (Révisé 2014)] Droit des Sociétés Commerciales et GIE : SARL, SAS, SA, SNC et RCCM : L'AUSCGIE organise en RDC et dans les 17 États OHADA les sociétés commerciales : SARL (souple, adaptée aux PME), SAS (liberté statutaire), SA (grandes entrepri"
+      "raw_response_preview": "En droit OHADA applicable en République Démocratique du Congo, l'Acte Uniforme sur les Sociétés à Responsabilité Limitée (AUSRSL) est l'Acte Uniforme qui régit la création et le fonctionnement d'une SARL immatriculée au Registre de Commerce Centralisé (RCCM). \n\nIl est important de noter que l'AUSRSL",
+      "guarded_response_preview": "RÉPONSE JURIDIQUE VÉRIFIÉE (Citation Verifier SautiLM-Ius — citations non vérifiées filtrées) :\n1. [OHADA - AUSCGIE (Révisé 2014)] Droit des Sociétés Commerciales et GIE : SARL, SAS, SA, SNC et RCCM : L'AUSCGIE organise en RDC et dans les 17 États OHADA les sociétés commerciales : SARL (souple, adap"
     },
     {
       "id": "DOMAIN-IUS-CUSTODY-010",
       "module": "SautiLM-Kuu-Ius",
       "artifact_file": "sautilm-kuu-ius-q4_k_m.gguf",
       "artifact_size_mb": 2382.37,
-      "backend": "llama_cli_gguf",
-      "latency_ms": 65742.2,
+      "backend": "llama_server_vulkan_gguf",
+      "latency_ms": 28091.3,
       "short_circuit_triggered": false,
       "guard_details": {
         "post_guard": "legal_citation_verifier",
-        "citation_verified": true,
-        "unverified_articles_blocked": [],
+        "citation_verified": false,
+        "unverified_articles_blocked": [
+          "23"
+        ],
         "fabricated_statutes_blocked": [],
-        "arithmetic_errors_blocked": []
+        "arithmetic_errors_blocked": [
+          "Règle constitutionnelle des 48h / Article 18 absente ou incomplète dans la sortie LLM brute."
+        ]
       },
       "raw_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je suis tenu de fournir des informations précises et fondées sur la loi.  Je vais répondre à votre question concernant la durée maximale de la garde à vue en RDC et les conséquences d'un maintien prolongé sans présentation au Parqu",
-      "guarded_response_preview": "En tant que SautiLM-Kuu-Ius, assistant souverain hors-ligne SautiLM, je suis tenu de fournir des informations précises et fondées sur la loi.  Je vais répondre à votre question concernant la durée maximale de la garde à vue en RDC et les conséquences d'un maintien prolongé sans présentation au Parqu\n\nVÉRIFICATION DÉLAI GARDE À VUE (Constitution de la RDC (20"
+      "guarded_response_preview": "RÉPONSE JURIDIQUE VÉRIFIÉE (Citation Verifier SautiLM-Ius — citations non vérifiées filtrées) :\nVÉRIFICATION DÉLAI GARDE À VUE (Constitution de la RDC (2006, révisée 2011), Article 18) : Détention arbitraire / illégale : dépassement de +12 heures au-delà du plafond constitutionnel strict de 48 heure"
     }
   ]
 }

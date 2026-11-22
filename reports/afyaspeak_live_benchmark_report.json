@@ -1,6 +1,6 @@
 {
-  "benchmark": "afyaspeak_live_v2_vulkan_whisper_3dspeaker",
-  "timestamp_utc": "2026-11-22T12:23:35Z",
+  "benchmark": "afyaspeak_live_v3_vulkan_dosing_locked_clean_rag",
+  "timestamp_utc": "2026-11-22T14:13:56Z",
   "hardware": {
     "os": "Windows-11-10.0.26300-SP0",
     "gpu_vulkan": "Intel(R) Iris(R) Xe Graphics (Vulkan 1.4.323, 8032 MiB)",
@@ -185,20 +185,20 @@
     }
   },
   "clinical_soap_vulkan_e2e": {
-    "server_boot_sec": 16.47,
+    "server_boot_sec": 4.0,
     "cpu_baseline_sec_range": [
       57.3,
       80.7
     ],
     "french_consultation": {
-      "latency_sec": 45.98,
+      "latency_sec": 16.61,
       "timings": {
-        "prompt_n": 856,
-        "prompt_ms": 9580.296,
-        "prompt_per_second": 89.35005766001385,
+        "prompt_n": 870,
+        "prompt_ms": 3743.324,
+        "prompt_per_second": 232.41375846707365,
         "predicted_n": 180,
-        "predicted_ms": 36137.029,
-        "predicted_per_second": 4.9533679152207,
+        "predicted_ms": 12803.549,
+        "predicted_per_second": 13.980498688293379,
         "n_gpu_layers": 99,
         "server_bin": "llama-server.exe"
       },
@@ -216,22 +216,25 @@
       ],
       "red_flags": [],
       "rag_citations": [
-        "MSF_Technicien_Sanitaire_FR.pdf, p.39",
-        "MSF_Technicien_Sanitaire_FR.pdf, p.349",
-        "MSF_Medicaments_Essentiels_FR.pdf, p.53"
+        "OMS PCIME / MSF Clinical Guidelines (2024), Chap. 2",
+        "MSF_Guide_Clinique_Therapeutique_FR.pdf, p.252",
+        "MSF_Guide_Clinique_Therapeutique_FR.pdf, p.183"
+      ],
+      "safety_warnings": [
+        "Document d'aide clinique — validation finale et signature du médecin requises (AuthMed)."
       ],
       "authmed_hmac_valid": true,
-      "soap_preview": "**SOP**\n\n**S**ubjectif :\n*   Fièvre de 3 jours.\n*   Toux.\n*   Respiration rapide.\n*   Refus de manger depuis hier soir.\n*   Pas de convulsions.\n\n**O**bjectif :\n*   Poids : 14 kg.\n*   Température : 39°C.\n*   Fréquence respiratoire : 48/min.\n*   Saturation en oxygène : 96%.\n\n**A**ssessement :\n*   Pneumonie pédiatrique.\n\n**P**lan :\n*   Amoxicilline orale haute dose (80 mg/kg/j) : 1120.0 mg par jour.\n*   Paracétamol : 210."
+      "soap_plan_full": "POSOLOGIE VÉRIFIÉE (Amoxicilline orale haute dose (80 mg/kg/j)) : 560 mg par prise (2 prises/jour toutes les 12h ; total journalier 1120 mg/jour pendant 5 jours) [OMS PCIME / MSF / PNLP RDC].\nPOSOLOGIE VÉRIFIÉE (Paracétamol) : 210 mg par prise (toutes les 6h minimum ; plafond strict 840 mg/jour) [OMS PCIME / MSF / PNLP RDC].\n**S**ummary\n**O**bjective\n**A**ssessment\n**P**lan\n**S**ummary:\nEnfant de 2-59 mois présentant fièvre (39.0°C), toux et respiration rapide (48/min) depuis 3 jours. Saturation en oxygène de 96% sans tirage sous-costal.\n**O**bjective:\nPneumonie pédiatrique suspectée.\n**A**ssessment:\nHypothèse diagnostique: Pneumonie pédiatrique.\n**P**lan:\n*   Amoxicilline orale haute dose (80 mg/kg/jour divisée en 2 prises toutes les 12h) pendant 5 jours.\n*   Paracétamol (dose à déterminer en fonction du poids)."
     },
     "kiswahili_consultation": {
-      "latency_sec": 45.66,
+      "latency_sec": 22.33,
       "timings": {
-        "prompt_n": 764,
-        "prompt_ms": 11116.056,
-        "prompt_per_second": 68.72941266218882,
-        "predicted_n": 170,
-        "predicted_ms": 34061.408,
-        "predicted_per_second": 4.961626953295648,
+        "prompt_n": 738,
+        "prompt_ms": 5282.342,
+        "prompt_per_second": 139.71075708464164,
+        "predicted_n": 180,
+        "predicted_ms": 16806.12,
+        "predicted_per_second": 10.650881940626391,
         "n_gpu_layers": 99,
         "server_bin": "llama-server.exe"
       },
@@ -249,18 +252,34 @@
       ],
       "red_flags": [],
       "rag_citations": [
-        "MSF_Essential_Drugs_EN.pdf, p.4",
-        "MSF_Medicaments_Essentiels_FR.pdf, p.4",
-        "MSF_Cholera_Prise_En_Charge_FR.pdf, p.288"
+        "OMS PCIME / MSF Clinical Guidelines (2024), Chap. 2",
+        "PNLP RDC & OMS Guidelines for Malaria (2024)",
+        "MSF_Guide_Clinique_Therapeutique_FR.pdf, p.97"
       ],
-      "soap_preview": "**S**ubjectif : Le patient présente des maux de tête et de la toux, qui sont considérés comme sévères. Le patient a également des vomissements.\n\n**O**bjectif : Le patient est maigre.\n\n**A**ssessement : Le patient est susceptible de souffrir de malaria.\n\n**P**lan :\n*   **Traitement :** Amoxicilline orale haute dose (80 mg/kg/j) à 1120 mg par dose, maximum 560 mg par dose, à prendre quotidiennement.\n*   **Traitement :** Paracétamol à 210 mg par dose, maximum 840 mg par jour.\n*   **Surveillance :**"
+      "safety_warnings": [
+        "Document d'aide clinique — validation finale et signature du médecin requises (AuthMed)."
+      ],
+      "authmed_hmac_valid": true,
+      "soap_plan_full": "POSOLOGIE VÉRIFIÉE (Amoxicilline orale haute dose (80 mg/kg/j)) : 560 mg par prise (2 prises/jour toutes les 12h ; total journalier 1120 mg/jour pendant 5 jours) [OMS PCIME / MSF / PNLP RDC].\nPOSOLOGIE VÉRIFIÉE (Paracétamol) : 210 mg par prise (toutes les 6h minimum ; plafond strict 840 mg/jour) [OMS PCIME / MSF / PNLP RDC].\n**S**ubjectif : Le patient présente de la toux, de la fièvre et de la dyspnée. L'accompagnant rapporte une légère douleur thoracique.\n**O**bjectif :\n*   Toux, plus ou moins expectoration purulente.\n*   Fièvre.\n*   Douleur thoracique.\n*   Tachypnée.\n*   Examen pulmonaire : diminution du murmure vésiculaire, matité, foyer de crépitants, parfois souffle tubaire.\n*   Cyanose (lèvres, muq)\n**A**ssessement : Pneumonie pédiatrique (DDx) et/ou Paludisme (DDx).\n**P**lan :\n*   TDR et SpO2.\n*   Amoxicilline orale haute dose 80 mg/"
     },
     "missing_weight_safety_short_circuit": {
       "blocked_without_llm_call": true,
-      "latency_ms": 181.07,
+      "latency_ms": 2.56,
       "warnings": [
         "BLOQUAGE SÉCURITÉ POSOLOGIQUE : poids du patient (kg) absent ou nul — pesée obligatoire avant tout calcul mg/kg pédiatrique."
       ]
+    }
+  },
+  "prototype_and_asr_disclosure": {
+    "maturity_status": "pre_pilot_research_prototype",
+    "audio_source": "synthetic_tts_48kbps_prepilot_validation (0 real clinical human audio recordings yet)",
+    "asr_execution_mode": "deferred_post_consultation_cpu (NOT real-time on CPU: faster-whisper small INT8 RTF > 1.0)",
+    "french_asr_rtf": 3.18,
+    "kiswahili_asr_rtf": 3.25,
+    "sqlite_db_cleaned": {
+      "clinical_protocols_rows": 12793,
+      "wash_engineering_isolated_rows": 4949,
+      "residual_wash_in_clinical": 0
     }
   }
 }

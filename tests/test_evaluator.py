@@ -312,6 +312,22 @@ class TestSautiLMEvalBbadha(unittest.TestCase):
         self.assertIn("27", meta["unverified_articles_blocked"])
         self.assertIn("Article 18", sanitized_ius)
 
+    def test_zero_benchmark_id_hardcoding_in_sovereign_production(self) -> None:
+        from src.evaluator import evaluate_bbadha_sovereign_production
+
+        # Passing empty fallback predictions MUST NOT fabricate 100% static answers on open-ended EDU/MED/VOICE items.
+        rep = evaluate_bbadha_sovereign_production(fallback_hybrid_predictions={})
+        by_id = {r["id"]: r for r in rep["results"]}
+        for open_id in ("BBADHA-EDU-011", "BBADHA-MED-012", "BBADHA-VOICE-015"):
+            self.assertEqual(
+                by_id[open_id]["semantic_accuracy"],
+                0.0,
+                f"{open_id} must NOT have a hardcoded static answer when fallback LLM output is empty.",
+            )
+        # Lexicon items (generic SQLite) and Math item (generic formula solver) still succeed generically
+        self.assertEqual(by_id["BBADHA-LEX-001"]["semantic_accuracy"], 100.0)
+        self.assertEqual(by_id["BBADHA-MATH-013"]["semantic_accuracy"], 100.0)
+
 
 if __name__ == "__main__":
     unittest.main()

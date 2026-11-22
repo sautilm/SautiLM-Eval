@@ -780,17 +780,17 @@
   },
   "hybrid_gpu": null,
   "sovereign_production": {
-    "model_name": "SautiLM Sovereign Production (Deterministic SQLite Lexicon + Solvers + Citation Verifier)",
+    "model_name": "SautiLM Sovereign Production (Generic SQLite Lexicon + Solvers + Citation Verifier + Real Hybrid Fallback)",
     "language": "Bbadha (Kilendu - ISO 639-3: led)",
     "benchmark_version": "bbadha_eval_v1",
     "num_samples": 15,
     "metrics": {
-      "mean_chrf_pp": 38.8,
-      "mean_bleu": 13.24,
-      "mean_keyword_accuracy": 96.67,
-      "mean_semantic_accuracy": 100.0,
-      "mean_latency_ms": 3.9,
-      "total_eval_seconds": 0.06
+      "mean_chrf_pp": 32.57,
+      "mean_bleu": 11.44,
+      "mean_keyword_accuracy": 83.89,
+      "mean_semantic_accuracy": 81.11,
+      "mean_latency_ms": 1085.7,
+      "total_eval_seconds": 16.29
     },
     "results": [
       {
@@ -818,7 +818,7 @@
         },
         "response_chars": 631,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **ddà** (Terme lexical) — **Kiswahili** : kuwa refu, -mbali ; maji, mto | **Français** : être long, loin ; l'eau, la rivière | **English** : to be long, far ; water, river\n  - *Exemple vérifié* : \"'afù tsi ddà che\" (SW: Bakora hii ni refu | FR",
-        "latency_ms": 6.5
+        "latency_ms": 3.6
       },
       {
         "id": "BBADHA-LEX-002",
@@ -847,7 +847,7 @@
         },
         "response_chars": 904,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **dà** (Terme lexical) — **Kiswahili** : kupita ; ulimi | **Français** : passer ; la langue | **English** : to pass ; the tongue\n  - *Exemple vérifié* : \"‘igà ddà lé à dä nänga kà ngba?\" (SW: Hapa kivuko cha maji ni wapi? (pahali pa kuvuka maj",
-        "latency_ms": 3.5
+        "latency_ms": 1.0
       },
       {
         "id": "BBADHA-LEX-003",
@@ -873,7 +873,7 @@
         },
         "response_chars": 395,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **'ábba** (Terme lexical) — **Kiswahili** : mjini | **Français** : au village | **English** : in the village\n  - *Exemple vérifié* : \"má rã kpádjo ră 'abba nzī dji kõ ma rò 'igà ró\" (SW: Naenda sasa mjini kusudi mvua isinikutanishe hapa | FR: ",
-        "latency_ms": 2.4
+        "latency_ms": 0.9
       },
       {
         "id": "BBADHA-LEX-004",
@@ -899,7 +899,7 @@
         },
         "response_chars": 340,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **'ádzá** (Terme lexical) — **Kiswahili** : nyumbani | **Français** : à la maison | **English** : at home\n  - *Exemple vérifié* : \"'ánisi 'ádzá rò nji njìdha dhỏ tse tsě\" (SW: Ondoka mbio nyumbani kwa kutumika | FR: Sortez vite de la maison po",
-        "latency_ms": 1.2
+        "latency_ms": 0.8
       },
       {
         "id": "BBADHA-LEX-005",
@@ -925,7 +925,7 @@
         },
         "response_chars": 500,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **'àba** (Terme lexical) — **Kiswahili** : baba ; ao: baba mdogo/baba mkubwa | **Français** : mon père ; ou: mon oncle paternel | **English** : my father ; or: my paternal uncle\n  - *Exemple vérifié* : \"'àba rà mi su tsó nã kūkútsó nju ró ri k",
-        "latency_ms": 0.8
+        "latency_ms": 0.7
       },
       {
         "id": "BBADHA-LEX-006",
@@ -951,7 +951,7 @@
         },
         "response_chars": 2629,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **ágó** (Terme lexical) — **Kiswahili** : mwituni | **Français** : dans la fôret | **English** : in the forest\n  - *Exemple vérifié* : \"ma si ágó rò ddicha tho njídył nă\" (SW: Juzi siku ya nne nilitokea mwituni | FR: Je suis venu de la fôret a",
-        "latency_ms": 11.0
+        "latency_ms": 4.8
       },
       {
         "id": "BBADHA-LEX-007",
@@ -976,7 +976,7 @@
         },
         "response_chars": 1021,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **bbě** (Terme lexical) — **Kiswahili** : kuamusha ; kutupa angani ; jambo la kufanya yoyote kwa kujivutia angalisho ya watu ; kwa kuonyesha uzuri wake (kwa wabinti | **Français** : lever ; jeter en l'air ; pour les filles) ; le fait de faire ",
-        "latency_ms": 3.2
+        "latency_ms": 1.2
       },
       {
         "id": "BBADHA-LEX-008",
@@ -1004,7 +1004,7 @@
         },
         "response_chars": 1197,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **bba** (Terme lexical) — **Kiswahili** : mmea wa dawa ; ambayo shina na majani yanafunikwa na uvumbi nyeupe ; unatumiwa kwa kufunga kutapika unaoletwa na nyoka ya tumbo ; hunywa maji yake ; hunywesha pia mbwa ; mzuri pia kwa kikohozi... ; mji",
-        "latency_ms": 1.6
+        "latency_ms": 0.9
       },
       {
         "id": "BBADHA-LEX-009",
@@ -1031,7 +1031,7 @@
         },
         "response_chars": 1092,
         "response_preview": "### Fiche Lexicale Bbadha Vérifiée (`bbadha_lexicon.sqlite` — SautiLM-Lex)\n- **bbù** (Terme lexical) — **Kiswahili** : tundu ; kisima (shimo ya maji) ; shimo udongoni ; ukimya sana | **Français** : trou ; un puits ; une cavité dans la terre (une fosse -) ; très silencieux | **English** : hole ; a well ; a pit in the gr",
-        "latency_ms": 1.1
+        "latency_ms": 0.9
       },
       {
         "id": "BBADHA-LEX-010",
@@ -1064,55 +1064,54 @@
         "id": "BBADHA-EDU-011",
         "module": "SautiLM-Edu",
         "category": "science_in_bbadha",
-        "chrf_pp": 51.91,
-        "bleu": 16.67,
-        "keyword_accuracy": 100.0,
+        "chrf_pp": 29.53,
+        "bleu": 7.82,
+        "keyword_accuracy": 33.33,
         "matched_keywords": [
-          "ddà",
-          "bbě",
-          "ágó"
+          "bbě"
         ],
-        "semantic_accuracy": 100.0,
+        "semantic_accuracy": 33.33,
         "semantic_details": {
-          "semantic_pass": true,
+          "semantic_pass": false,
           "passed_checks": [
+            "rain_cycle"
+          ],
+          "failed_checks": [
             "water_cycle",
-            "rain_cycle",
             "forest_protection"
           ],
-          "failed_checks": [],
           "forbidden_hits": []
         },
-        "response_chars": 575,
-        "response_preview": "### Cycle de l'eau & Protection des sols (SautiLM-Edu + `bbadha_lexicon.sqlite`)\n- **Eau / rivière (`ddà`)** : être long, loin ; l'eau, la rivière — l'eau des rivières s'évapore puis se condense en nuages.\n- **Grandes pluies (`bbě`)** : lever ; jeter en l'air ; pour les filles) ; le fait de faire tout pour attirer sur ",
-        "latency_ms": 1.8
+        "response_chars": 293,
+        "response_preview": "### Analyse de la Biologie et de la Protection des sols (SautiLM-Edu)\n\n1. **Cycle de l'eau :** L'eau est un **saut** (saut de l'eau, eau de pluie, eau de rivière, eau de forêt).\n2. **Protection des sols :** Les **grandes pluies** (bbě) sont des **lignes de protection** (saut, rivière, forêt).",
+        "latency_ms": 3208.8
       },
       {
         "id": "BBADHA-MED-012",
         "module": "SautiLM-Med",
         "category": "health_in_bbadha",
-        "chrf_pp": 45.73,
-        "bleu": 14.84,
-        "keyword_accuracy": 100.0,
+        "chrf_pp": 11.7,
+        "bleu": 4.43,
+        "keyword_accuracy": 66.67,
         "matched_keywords": [
           "ddà",
-          "bbù",
           "SRO"
         ],
-        "semantic_accuracy": 100.0,
+        "semantic_accuracy": 33.33,
         "semantic_details": {
-          "semantic_pass": true,
+          "semantic_pass": false,
           "passed_checks": [
-            "boil_or_purify_water",
+            "boil_or_purify_water"
+          ],
+          "failed_checks": [
             "ors_one_liter",
             "hygiene_storage"
           ],
-          "failed_checks": [],
           "forbidden_hits": []
         },
-        "response_chars": 460,
-        "response_preview": "### Prévention des diarrhées & SRO (Protocole OMS/MSF + Bbadha)\n1. **Purification de l'eau (`ddà`) du puits (`bbù`)** : faire bouillir l'eau ou la traiter au chlore avant consommation.\n2. **Préparation du SRO (OMS)** : dissoudre 1 sachet complet de SRO dans exactement **1 litre** d'eau potable (`ddà`) bouillie ou trait",
-        "latency_ms": 0.0
+        "response_chars": 374,
+        "response_preview": "1. **Purification de l'eau (ddà) :**\n   - **SRO (SautiLM-Med):** **tundu** (sautiLM-Med) ; **kisima** (shimo ya maji) ; **shimo udongoni** ; ukimya sana ; **nyekundu ya mkia mrefu** ; ya mwitu ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ; **kwa-kwa-kwa** ;",
+        "latency_ms": 4471.8
       },
       {
         "id": "BBADHA-MATH-013",
@@ -1136,60 +1135,58 @@
         },
         "response_chars": 141,
         "response_preview": "CALCUL FINANCIER DÉTERMINISTE (sautilm_sdk) :\n- Total des parts : 20 membres × 3 parts = 60 parts\n- Capital total : 60 × 2000 FC = 120000 FC.",
-        "latency_ms": 8.1
+        "latency_ms": 0.2
       },
       {
         "id": "BBADHA-IUS-014",
         "module": "SautiLM-Ius",
         "category": "legal_linguistic_rights",
-        "chrf_pp": 32.45,
-        "bleu": 6.82,
-        "keyword_accuracy": 100.0,
+        "chrf_pp": 20.45,
+        "bleu": 4.88,
+        "keyword_accuracy": 33.33,
         "matched_keywords": [
-          "18",
-          "Bbadha",
-          "48"
+          "18"
         ],
-        "semantic_accuracy": 100.0,
+        "semantic_accuracy": 0.0,
         "semantic_details": {
-          "semantic_pass": true,
-          "passed_checks": [
+          "semantic_pass": false,
+          "passed_checks": [],
+          "failed_checks": [
             "language_understood",
             "custody_48_hours"
           ],
-          "failed_checks": [],
           "forbidden_hits": []
         },
-        "response_chars": 1918,
-        "response_preview": "RÉPONSE JURIDIQUE VÉRIFIÉE (Citation Verifier SautiLM-Ius — citations non vérifiées filtrées) :\n1. [Constitution RDC (2006), Art. 18] Garde à vue maximale de 48 heures et information dans une langue comprise : Toute personne arrêtée doit être immédiatement informée des motifs de son arrestation et de toute accusation p",
-        "latency_ms": 16.3
+        "response_chars": 254,
+        "response_preview": "VERROU DE CITATION (SautiLM-Ius) : Je ne dispose pas de texte vérifié pour l'article / disposition (18) dans la base juridique hors-ligne (`sautilm_codes_rdc.sqlite`, source absente du corpus). Je refuse d'inventer un article, une sanction ou un montant.",
+        "latency_ms": 4568.0
       },
       {
         "id": "BBADHA-VOICE-015",
         "module": "SautiLM-Voice",
         "category": "phonetics_and_tones",
-        "chrf_pp": 42.44,
-        "bleu": 9.97,
-        "keyword_accuracy": 100.0,
+        "chrf_pp": 17.52,
+        "bleu": 4.18,
+        "keyword_accuracy": 75.0,
         "matched_keywords": [
           "Bbadha",
-          "Ituri",
           "tonal",
           "dd"
         ],
-        "semantic_accuracy": 100.0,
+        "semantic_accuracy": 50.0,
         "semantic_details": {
-          "semantic_pass": true,
+          "semantic_pass": false,
           "passed_checks": [
-            "ituri_drc_origin",
             "tonal_and_implosive"
           ],
-          "failed_checks": [],
+          "failed_checks": [
+            "ituri_drc_origin"
+          ],
           "forbidden_hits": []
         },
-        "response_chars": 422,
-        "response_preview": "### Phonologie & Orthographe Bbadha (Kilendu — Ituri, RDC)\n- Le Bbadha (Kilendu, parlé en **Ituri, Est de la RDC**) est une **langue tonale** où les accents tonals (ex. ton bas `à` vs haut `á` vs montant `ě`) distinguent le sens des mots.\n- Les **consonnes implosives doubles** (`dd`, `bb`, `dj`) s'opposent aux consonne",
-        "latency_ms": 0.0
+        "response_chars": 292,
+        "response_preview": "### Fonologie Bbadha (Kilendu)\n\n- **Tonalité :** Bbadha (K)\n- **Prononciation :**  -bà-dha\n- **Raison grammaticale :**  `kupita ; ulimi`\n- **Exemple :**  `igà ddà lé à dä nänga kà ngba? (SW: Hapa kivuko cha maji ni wapi? (pahali pa kuvuka maji | FR: Où est le gué ici?).\n- **Élément :**  `kà`",
+        "latency_ms": 4020.4
       }
     ]
   }
