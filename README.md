@@ -1,5 +1,7 @@
 # SautiLM-Eval
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24445686.svg)](https://doi.org/10.5281/zenodo.24445686) [![ORCID](https://img.shields.io/badge/ORCID-0009-0007-6097-4340-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-6097-4340)
+
 Suite d'évaluation scientifique et empirique hors-ligne pour l'écosystème **SautiLM** (`SautiLM-Radi` / `SautiLM-Nuru` / `SautiLM-Jua` / `SautiLM-Kuu`), sans mocks ni gonflage de métriques.
 
 ## Méthodologie & Benchmarks
@@ -77,3 +79,25 @@ python -m src.evaluator --model ../SautiLM-Forge/kaggle_output/sautilm-jua.liter
 ```
 
 Rapports JSON complets dans [`reports/`](reports/) (`sautilm_jua_bbadha_report.json`, `sautilm_domain_eval_v2_report.json`, `afyaspeak_live_benchmark_report.json`, `nuru_agri_ood_field_benchmark_report.json`, `pixel7_android_hardware_report.json`).
+
+---
+
+## Citation Académique (DOI & ORCID)
+
+- **Technical Report DOI** : [`10.5281/zenodo.24445686`](https://doi.org/10.5281/zenodo.24445686)
+- **Authors ORCID** : Georges Byona ([`0009-0007-6097-4340`](https://orcid.org/0009-0007-6097-4340)) • Abraham Imani ([`0009-0000-7431-6153`](https://orcid.org/0009-0000-7431-6153))
+
+```bibtex
+@techreport{byona2026sautilmjua,
+  title       = {{SautiLM-Jua}: Domain-Isolated On-Device Language Modeling, Tonal {RAG} Grounding, and Sovereign Edge Deployment for Low-Resource Languages of Eastern {DR Congo}},
+  author      = {Byona, Georges and Imani, Abraham and Lokpari, Philippe and Losinu, Jean de Dieu},
+  institution = {SautiLM Research},
+  address     = {Bunia, Ituri, Democratic Republic of the Congo},
+  year        = {2026},
+  month       = nov,
+  doi         = {10.5281/zenodo.24445686},
+  url         = {https://doi.org/10.5281/zenodo.24445686},
+  note        = {Authors ORCID: Georges Byona (0009-0007-6097-4340), Abraham Imani (0009-0000-7431-6153)}
+}
+```
+
