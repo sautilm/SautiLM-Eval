@@ -20,3 +20,7 @@ kaggle.json
 *.tflite
 *.safetensors
 *.bin
+
+# Raw model runs & blind human evaluation material (private until rating is complete)
+reports/v2_runs/
+reports/human_eval/

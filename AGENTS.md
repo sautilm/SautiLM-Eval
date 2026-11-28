@@ -13,3 +13,8 @@
 
 * **No Local PDFs:** Never generate local PDFs for research papers; always edit the Overleaf LaTeX source (../../sautilm-internal-docs/docs/releases-and-papers/latex_overleaf/main.tex).
 * **Locked Layout (Do Not Change):** Classic IEEE / APA / arXiv academic single-column style using **Latin Modern Roman** (lmodern, 10pt, 22mm margins), clean centered title with no horizontal rules and no manual line breaks, single-line \mbox{...} authors with compact circular green \orcidicon{...}, 1-line italic affiliations, **pure white indented Abstract** (djustwidth{14mm}{14mm}) with Index Terms---, ooktabs tables wrapped in esizebox{	extwidth}{!}{...}, [H] float placement, and CRediT Author Contributions.
+
+## Commits et pull requests
+
+- Ne jamais ajouter de ligne `Co-Authored-By`, de signature, de lien ou de mention de Claude, Claude Code ou Anthropic dans les messages de commit, les descriptions de PR, les tags ou les notes de version.
+- Le seul auteur des commits et des PR est le propriétaire du dépôt.
