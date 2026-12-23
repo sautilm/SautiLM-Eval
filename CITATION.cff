@@ -23,7 +23,7 @@ authors:
     given-names: "Georges"
     orcid: "https://orcid.org/0009-0007-6097-4340"
     affiliation: "SautiLM Research (Bunia, DRC) & Catholic University of Eastern Africa (CUEA)"
-    email: "georgesbyona@gmail.com"
+    email: "research@sautilm.com"
   - family-names: "Imani"
     given-names: "Abraham"
     orcid: "https://orcid.org/0009-0000-7431-6153"
@@ -60,3 +60,18 @@ preferred-citation:
     - family-names: "Losinu"
       given-names: "Jean de Dieu"
       affiliation: "Strategic & Humanitarian Advisory (Former Coordinator, Bureau Diocésain de la Caritas Bunia), Bunia, Ituri, DRC"
+references:
+  - type: book
+    title: "Dictionnaire bbadha-swahili-français"
+    authors:
+      - family-names: "Mertens"
+        given-names: "Fernand"
+    year: 2001
+    collection-title: "Annales, Sciences humaines"
+    volume: 149
+    publisher:
+      name: "Musée royal de l'Afrique centrale"
+      city: "Tervuren"
+      country: "BE"
+    isbn: "90-75894-41-4"
+    notes: "Source of the Bbadha lexicon entries."
