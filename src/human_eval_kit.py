@@ -3,7 +3,9 @@ Blind Native Human Evaluation Kit (ISP Bunia / Dr Philippe Lokpari) for SautiLM-
 
 1. `export_blind_human_eval_sheet(...)`:
    - Draws a stratified sample of n = 60 items (10 from each of the 6 strata of `bbadha_eval_v2.jsonl`)
-   - Blinds 3 candidate systems into randomized `System_A / System_B / System_C` per item
+   - Blinds 3 candidate systems into randomized `System_A / System_B / System_C` per item,
+     using a secret seed stored only in the private key (`seed` only drives the public item sampling)
+   - Masks model names, database names and "verified" labels in the responses shown to annotators
    - Outputs:
      - `reports/human_eval/bbadha_human_eval_blind_sheet.csv` (for human annotators — zero model names!)
      - `reports/human_eval/bbadha_human_eval_key.json` (private unblinding key)
@@ -16,10 +18,13 @@ Blind Native Human Evaluation Kit (ISP Bunia / Dr Philippe Lokpari) for SautiLM-
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
 import random
+import re
+import secrets
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List, Sequence, Tuple
@@ -29,6 +34,29 @@ from src.stats import bootstrap_ci
 BASE_DIR = Path(__file__).resolve().parent.parent
 BENCHMARK_DIR = BASE_DIR / "benchmarks"
 HUMAN_EVAL_DIR = BASE_DIR / "reports" / "human_eval"
+RUNS_DIR = BASE_DIR / "reports" / "v2_runs"
+SYSTEM_RUN_FILES = {
+    "qwen3_4b_zero_rag": RUNS_DIR / "qwen3_4b_base__zero_rag__bbadha_v2.jsonl",
+    "sautilm_jua_zero_rag": RUNS_DIR / "sautilm_jua_270m__zero_rag__bbadha_v2.jsonl",
+    "sautilm_jua_sovereign": RUNS_DIR / "sautilm_jua_270m__sovereign_production__bbadha_v2.jsonl",
+}
+
+_IDENTITY_MASKS = [
+    (re.compile(r"### Fiche Lexicale Bbadha Vérifiée \([^)\n]*\)"), "### Fiche lexicale"),
+    (re.compile(r"\*Exemple vérifié\*"), "*Exemple*"),
+    (re.compile(r"VERROU LEXICAL \([^)\n]*\) : "), ""),
+    (re.compile(r"dictionnaire Bbadha vérifié \([^)\n]*\)"), "dictionnaire Bbadha"),
+    (re.compile(r"CALCUL FINANCIER DÉTERMINISTE \([^)\n]*\)"), "Calcul"),
+    (re.compile(r"la base SQLITE HORS-LIGNE"), "la base"),
+    (re.compile(r" ?SautiLM[\w-]*", re.IGNORECASE), ""),
+]
+
+
+def mask_system_identity(response: str) -> str:
+    """Removes wording that reveals which system wrote a response, leaving its linguistic content unchanged."""
+    for pattern, replacement in _IDENTITY_MASKS:
+        response = pattern.sub(replacement, response)
+    return response
 
 
 def _load_jsonl_by_id(path: Path) -> Dict[str, Dict[str, Any]]:
@@ -48,6 +76,7 @@ def export_blind_human_eval_sheet(
     out_dir: Path = HUMAN_EVAL_DIR,
     per_stratum: int = 10,
     seed: int = 20261123,
+    blind_seed: int | None = None,
 ) -> Dict[str, Any]:
     """Exports a randomized blind CSV rating sheet (n = 60 across 6 strata) + secret unblinding key."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -65,7 +94,10 @@ def export_blind_human_eval_sheet(
     for it in items:
         by_stratum[str(it["stratum"])].append(it)
 
+    if blind_seed is None:
+        blind_seed = secrets.randbits(128)
     rng = random.Random(seed)
+    blind_rng = random.Random(blind_seed)
     sampled: List[Dict[str, Any]] = []
     for st in sorted(by_stratum.keys()):
         pool = [
@@ -97,7 +129,7 @@ def export_blind_human_eval_sheet(
         for it in sampled:
             iid = it["id"]
             perm = list(sys_names)
-            rng.shuffle(perm)
+            blind_rng.shuffle(perm)
             key_map[iid] = {lbl: real_name for lbl, real_name in zip(labels, perm)}
             for lbl, real_name in zip(labels, perm):
                 rec = runs[real_name][iid]
@@ -107,7 +139,7 @@ def export_blind_human_eval_sheet(
                     it["prompt"],
                     it["reference"],
                     lbl,
-                    rec.get("response", ""),
+                    mask_system_identity(rec.get("response", "")),
                     "",
                     "",
                     "",
@@ -118,6 +150,7 @@ def export_blind_human_eval_sheet(
         json.dumps(
             {
                 "seed": seed,
+                "blind_seed": blind_seed,
                 "num_items": len(sampled),
                 "systems": sys_names,
                 "blind_mapping": key_map,
@@ -245,3 +278,18 @@ def score_completed_human_eval(
         "inter_annotator_agreement": kappa_report,
         "automatic_metric_correlation": corr_report,
     }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Score completed blind human evaluation sheets.")
+    parser.add_argument("--score", nargs="+", type=Path, required=True, help="completed annotator CSV files")
+    parser.add_argument("--key", type=Path, default=HUMAN_EVAL_DIR / "bbadha_human_eval_key.json")
+    args = parser.parse_args()
+    report = score_completed_human_eval(args.score, args.key, SYSTEM_RUN_FILES)
+    if not report["systems"]:
+        parser.error("no rating found in the given sheets")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -13,7 +13,7 @@ Suite d'évaluation scientifique et empirique hors-ligne pour l'écosystème **S
    - Partition anti-fuite gelée dans `benchmarks/eval_blocklist_hashes.json` : `240` empreintes SHA-256 de prompts + `50` vedettes Bbadha strictement réservées hors-vocabulaire (`40` items `unseen_headword_oov`, `60` `heldout_unseen_prompt`, `20` `negative_abstention`), zéro fuite de réponse dans les prompts.
    - Inférence symétrique sous 3 régimes identiques (`zero_rag`, `with_sqlite_rag`, `sovereign_production`) sur **8 systèmes** (`Symbolic-Only`, `Gemma-3-270M-it`, `SautiLM-Jua 270M`, `Qwen3-0.6B`, `SautiLM-Kuu-STEM 1B`, `Gemma-3-1B-it`, `Qwen3-1.7B`, `Qwen3-4B`) : **41 configurations complètes = 4 920 inférences réelles**.
    - Inférence statistique (`src/stats.py`) : intervalles de confiance exacts de Wilson 95 %, bootstrap stratifié à `10 000` tirages (`chrF++`, précision sémantique), test exact de McNemar apparié avec correction de Holm-Bonferroni (`p_adj`), test de permutation apparié (`10 000` inversions), entropie de Shannon prédictive au niveau token (`top_logprobs = 20` sur `llama-server`) et détection non supervisée d'hallucinations (`AUROC`, `AURC`).
-   - Kit d'évaluation humaine en double aveugle (`src/human_eval_kit.py`) : `60` items x `3` systèmes anonymisés = `180` lignes à noter. La feuille, la clef et les sorties brutes des modèles ne sont pas publiées tant que la notation est en cours (calcul automatisé du kappa de Cohen et du rho de Spearman).
+   - Kit d'évaluation humaine en double aveugle (`src/human_eval_kit.py`) : `60` items x `3` systèmes anonymisés = `180` lignes à noter, tirage secret, noms de modèles et mentions « vérifié » masqués dans les réponses. La feuille, la clef et les sorties brutes des modèles ne sont pas publiées tant que la notation est en cours (calcul automatisé du kappa de Cohen et du rho de Spearman).
 
 2. **`domain_eval_v3` (`n = 120` items : 4 domaines x 30, zéro fuite parenthétique)**
    - Couvre `STEM` (EXETAT RDC), `Ius` (Constitution 2006, Code de la Famille, OHADA, Code Pénal), `Med` (OMS/MSF/PNLP, dont `10` calculs posologiques pédiatriques mesurant le taux de surdosage) et `Agri` (INERA/EAC, manioc, maïs, café, banane).
@@ -100,7 +100,7 @@ Rapport source complet : [`reports/v2_master_statistical_report.json`](reports/v
 ## Exécution Locale
 
 ```bash
-# 1. Suite de tests unitaires (22/22 tests : évaluateur, benchmarks v2/v3, stats, kit humain)
+# 1. Suite de tests unitaires (24/24 tests : évaluateur, benchmarks v2/v3, stats, kit humain)
 python -m unittest discover -s tests -v
 
 # 2. Reconstruction vérifiée des benchmarks gelés N = 240 et de la blocklist SHA-256
